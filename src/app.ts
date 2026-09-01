@@ -1,0 +1,74 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import swaggerUi from 'swagger-ui-express';
+
+import { config } from './config/env';
+import { requestLogger } from './middleware/requestLogger';
+import { errorHandler } from './middleware/errorHandler';
+import { swaggerSpec } from './docs/swagger';
+
+import datasetRoutes from './modules/dataset/dataset.routes';
+import dashboardRoutes from './modules/dashboard/dashboard.routes';
+
+const app = express();
+
+app.use(helmet());
+
+app.use(
+  cors({
+    origin: config.NODE_ENV === 'production' ? ['https://portaldata-ex.vercel.app'] : '*',
+    methods: ['GET', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(requestLogger);
+
+app.use(
+  '/api-docs',
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customSiteTitle: 'PortalData API Docs',
+    customCss: '.swagger-ui .topbar { background-color: #1e40af; }',
+  })
+);
+
+app.get('/api-docs.json', (_req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  res.send(swaggerSpec);
+});
+
+app.get('/', (_req, res) => {
+  res.json({
+    name: 'PortalData Kabupaten Malang API',
+    version: '1.0.0',
+    status: 'running',
+    docs: '/api-docs',
+  });
+});
+
+app.get('/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    environment: config.NODE_ENV,
+  });
+});
+
+app.use('/api/v1/datasets', datasetRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
+
+app.use((_req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Endpoint tidak ditemukan',
+  });
+});
+
+app.use(errorHandler);
+
+export default app;
