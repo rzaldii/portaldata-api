@@ -28,9 +28,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
+app.get('/api-docs', (_req, res) => {
+  res.redirect('/api-docs/');
+});
+
 app.use(
   '/api-docs',
-  swaggerUi.serve,
+  swaggerUi.serveFiles(swaggerSpec),
   swaggerUi.setup(swaggerSpec, {
     customSiteTitle: 'PortalData API Docs',
     customCss: '.swagger-ui .topbar { background-color: #1e40af; }',
