@@ -121,10 +121,9 @@ app.use(errorHandler);
 // ============================================================
 // Start Server
 // ============================================================
-app.listen(config.PORT, () => {
+app.listen(config.PORT, '0.0.0.0', () => {
   console.log(`\n🚀 PortalData API berjalan di http://localhost:${config.PORT}`);
   console.log(`📄 Dokumentasi Swagger: http://localhost:${config.PORT}/api-docs`);
   console.log(`💡 Environment: ${config.NODE_ENV}\n`);
 });
-
 export default app;
