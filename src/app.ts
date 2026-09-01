@@ -28,14 +28,36 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
-app.use(
-  '/api-docs',
-  swaggerUi.serve,
-  swaggerUi.setup(swaggerSpec, {
-    customSiteTitle: 'PortalData API Docs',
-    customCss: '.swagger-ui .topbar { background-color: #1e40af; }',
-  })
-);
+app.get('/api-docs', (_req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>PortalData API Docs</title>
+      <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css" />
+    </head>
+
+    <body>
+      <div id="swagger-ui"></div>
+
+      <script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+      <script>
+        window.onload = () => {
+          SwaggerUIBundle({
+            url: '/api-docs.json',
+            dom_id: '#swagger-ui',
+            presets: [
+              SwaggerUIBundle.presets.apis
+            ],
+            layout: "BaseLayout"
+          })
+        }
+      </script>
+
+    </body>
+    </html>
+  `);
+});
 
 app.get('/api-docs.json', (_req, res) => {
   res.setHeader('Content-Type', 'application/json');
