@@ -1,206 +1,113 @@
 import type {
   KamasutaJudulItem,
   KamasutaJudulDetail,
-  KamasutaNilaiItem
+  KamasutaNilaiItem,
 } from '../kamasuta/kamasuta.types';
 
 import type {
   DatasetListItem,
   DatasetDetailResponse,
   TableResponse,
-  TableColumn
+  TableColumn,
 } from './dataset.types';
 
 import { slugify } from '../../utils/slugify';
-
-
 
 // ============================================================
 // LIST MAPPER
 // ============================================================
 
-export function mapJudulToListItem(
-  raw: KamasutaJudulItem
-): DatasetListItem {
-
-
+export function mapJudulToListItem(raw: KamasutaJudulItem): DatasetListItem {
   return {
-
     id: raw.data_id,
 
-
-    slug: slugify(
-      `${raw.judul}-${raw.data_id}`
-    ),
-
+    slug: slugify(`${raw.judul}-${raw.data_id}`),
 
     judul: raw.judul,
 
-
     tahun: raw.tahun,
 
+    sumberData: raw.sumber_data ?? 'Tidak tersedia pada sumber data',
 
-    sumberData:
-      raw.sumber_data ??
-      'Tidak tersedia pada sumber data',
-
-
-    opd:
-
-      raw.opd_id
-        ? `OPD ID ${raw.opd_id}`
-        : 'Tidak tersedia pada sumber data'
-
+    opd: raw.opd_id ? `OPD ID ${raw.opd_id}` : 'Tidak tersedia pada sumber data',
   };
-
 }
-
-
-
 
 // ============================================================
 // DETAIL MAPPER
 // ============================================================
 
-export function mapJudulToDetail(
-  raw: KamasutaJudulDetail
-): DatasetDetailResponse {
-
-
+export function mapJudulToDetail(raw: KamasutaJudulDetail): DatasetDetailResponse {
   return {
-
-
     id: raw.data_id,
 
-
-    slug: slugify(
-      `${raw.judul}-${raw.data_id}`
-    ),
-
+    slug: slugify(`${raw.judul}-${raw.data_id}`),
 
     judul: raw.judul,
 
-
     tahun: raw.tahun,
 
+    opd: raw.opd_id ? `OPD ID ${raw.opd_id}` : 'Tidak tersedia pada sumber data',
 
-    opd:
+    sumberData: raw.sumber_data ?? 'Tidak tersedia pada sumber data',
 
-      raw.opd_id
-        ? `OPD ID ${raw.opd_id}`
-        : 'Tidak tersedia pada sumber data',
+    deskripsi: 'Tidak tersedia pada sumber data',
 
+    indikator: raw.kolom.map((item) => ({
+      id: item.id,
 
-    sumberData:
+      nama: item.nama,
 
-      raw.sumber_data ??
-      'Tidak tersedia pada sumber data',
-
-
-    deskripsi:
-      'Tidak tersedia pada sumber data',
-
-
-    indikator:
-
-      raw.kolom.map((item) => ({
-
-        id: item.id,
-
-        nama: item.nama,
-
-        satuan: item.tipe
-
-      }))
-
+      satuan: item.tipe,
+    })),
   };
-
 }
-
-
-
-
 
 // ============================================================
 // TABLE MAPPER
 // ============================================================
 
-export function mapNilaiToTable(
-  rawItems: KamasutaNilaiItem[]
-): TableResponse {
-
-
+export function mapNilaiToTable(rawItems: KamasutaNilaiItem[]): TableResponse {
   if (!rawItems.length) {
-
     return {
       columns: [],
       rows: [],
-      total: 0
+      total: 0,
     };
-
   }
 
-
-
-  const dynamicColumns =
-    Object.keys(rawItems[0].nilai);
-
-
+  const dynamicColumns = Object.keys(rawItems[0].nilai);
 
   const columns: TableColumn[] = [
-
     {
       key: 'parameter',
-      label: 'Parameter'
+      label: 'Parameter',
     },
 
-
     ...dynamicColumns.map((col) => ({
-
       key: col,
 
-      label: col
-
-    }))
-
+      label: col,
+    })),
   ];
 
+  const rows = rawItems.map((item) => {
+    const row: Record<string, string | number> = {};
 
+    row.parameter = item.parameter;
 
-
-  const rows =
-    rawItems.map((item) => {
-
-
-      const row: Record<string, string | number> = {};
-
-
-      row.parameter = item.parameter;
-
-
-      Object.entries(item.nilai)
-        .forEach(([key, value]) => {
-
-          row[key] = value;
-
-        });
-
-
-      return row;
-
-
+    Object.entries(item.nilai).forEach(([key, value]) => {
+      row[key] = value;
     });
 
-
+    return row;
+  });
 
   return {
-
     columns,
 
     rows,
 
-    total: rows.length
-
+    total: rows.length,
   };
-
 }

@@ -1,7 +1,3 @@
-// ============================================================
-// Auth Types
-// ============================================================
-
 export interface KamasutaLoginRequest {
   email: string;
   password: string;

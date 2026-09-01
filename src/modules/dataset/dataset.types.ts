@@ -1,7 +1,3 @@
-// ============================================================
-// Dataset Module Types
-// ============================================================
-
 export interface DatasetListItem {
   id: number;
   slug: string;

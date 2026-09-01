@@ -18,13 +18,11 @@ const httpsAgent = new https.Agent({
  * Credentials are read from environment variables only.
  */
 export async function login(): Promise<string> {
-
   const httpsAgent = new https.Agent({
     rejectUnauthorized: false,
   });
 
   try {
-
     const response = await axios.post<KamasutaLoginResponse>(
       `${config.KAMASUTA_BASE_URL}/login`,
       {
@@ -40,22 +38,16 @@ export async function login(): Promise<string> {
 
     authState.token = token;
 
-    authState.expiresAt =
-      Date.now() + (expires_in ?? 50 * 60) * 1000;
+    authState.expiresAt = Date.now() + (expires_in ?? 50 * 60) * 1000;
 
-    console.log("✅ Kamasuta authentication successful");
+    console.log('✅ Kamasuta authentication successful');
 
     return token;
-
-
   } catch (error: any) {
-
     console.log(error.message);
 
     throw error;
-
   }
-
 }
 
 /**
@@ -63,8 +55,7 @@ export async function login(): Promise<string> {
  * Automatically re-authenticates if token is expired or missing.
  */
 export async function getToken(): Promise<string> {
-  const isExpired =
-    authState.expiresAt === null || Date.now() >= authState.expiresAt - 60_000;
+  const isExpired = authState.expiresAt === null || Date.now() >= authState.expiresAt - 60_000;
 
   if (!authState.token || isExpired) {
     return login();

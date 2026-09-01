@@ -2,6 +2,9 @@
   "name": "portaldata-api",
   "version": "1.0.0",
   "description": "Backend for Frontend (BFF) PortalData Kabupaten Malang",
+  "engines": {
+    "node": "20.x"
+  },
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon",
