@@ -32,10 +32,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
-app.get('/api-docs/', (_req, res) => {
-  res.redirect('/api-docs');
-});
-
 app.get('/api-docs', (_req, res) => {
   res.send(`
     <!DOCTYPE html>
