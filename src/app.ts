@@ -14,7 +14,11 @@ import dashboardRoutes from './modules/dashboard/dashboard.routes';
 
 const app = express();
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+  })
+);
 
 app.use(
   cors({
@@ -27,6 +31,10 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
+
+app.get('/api-docs/', (_req, res) => {
+  res.redirect('/api-docs');
+});
 
 app.get('/api-docs', (_req, res) => {
   res.send(`
