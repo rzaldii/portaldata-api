@@ -18,7 +18,6 @@ import type {
 // ============================================================
 // Dataset List
 // ============================================================
-
 export async function getDatasetList(query: DatasetListQuery): Promise<{
   data: DatasetListItem[];
   meta: {
@@ -29,9 +28,7 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
   };
 }> {
   const page = Math.max(1, parseInt(query.page ?? '1', 10));
-
   const perPage = Math.min(100, Math.max(1, parseInt(query.perPage ?? '15', 10)));
-
   const cacheKey = `dataset:list:${page}:${perPage}:${query.search ?? ''}:${query.opd ?? ''}:${query.tahun ?? ''}`;
 
   const cached = cache.get<{
@@ -60,7 +57,6 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
   let items = Array.isArray(rawItems) ? rawItems.map(mapJudulToListItem) : [];
 
   // FILTER SEARCH
-
   if (query.search) {
     const keyword = query.search.toLowerCase();
 
@@ -79,14 +75,10 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
 
   const result = {
     data: items,
-
     meta: {
       total: response.data.total ?? items.length,
-
       page: response.data.current_page ?? page,
-
       perPage: response.data.per_page ?? perPage,
-
       totalPages:
         response.data.last_page ?? Math.ceil((response.data.total ?? items.length) / perPage),
     },

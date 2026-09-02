@@ -35,12 +35,10 @@ export async function login(): Promise<string> {
     );
 
     const { token, expires_in } = response.data;
-
     authState.token = token;
-
     authState.expiresAt = Date.now() + (expires_in ?? 50 * 60) * 1000;
 
-    console.log('✅ Kamasuta authentication successful');
+    console.log('Kamasuta authentication successful');
 
     return token;
   } catch (error: any) {

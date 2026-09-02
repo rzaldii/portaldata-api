@@ -6,9 +6,7 @@ const envSchema = z.object({
     .string()
     .default('3000')
     .transform((val) => parseInt(val, 10)),
-  NODE_ENV: z
-    .enum(['development', 'production', 'test'])
-    .default('development'),
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   KAMASUTA_BASE_URL: z.string().url({
     message: 'KAMASUTA_BASE_URL must be a valid URL',
   }),
@@ -23,7 +21,7 @@ const envSchema = z.object({
 const parsedEnv = envSchema.safeParse(process.env);
 
 if (!parsedEnv.success) {
-  console.error('❌ Invalid environment variables:');
+  console.error('Invalid environment variables:');
   console.error(parsedEnv.error.flatten().fieldErrors);
   process.exit(1);
 }

@@ -15,8 +15,11 @@ const options: swaggerJsdoc.Options = {
     },
     servers: [
       {
-        url: `http://localhost:${config.PORT}`,
-        description: 'Development Server',
+        url:
+          config.NODE_ENV === 'production'
+            ? 'https://portaldata-api.vercel.app'
+            : `http://localhost:${config.PORT}`,
+        description: config.NODE_ENV === 'production' ? 'Production Server' : 'Development Server',
       },
     ],
     components: {
@@ -167,7 +170,7 @@ const options: swaggerJsdoc.Options = {
       },
     },
   },
-  apis: ['./src/**/*.routes.ts', './src/server.ts'],
+  apis: ['./src/**/*.routes.ts', './src/server.ts', './dist/**/*.routes.js', './dist/server.js'],
 };
 
 export const swaggerSpec = swaggerJsdoc(options);
