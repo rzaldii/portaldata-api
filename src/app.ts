@@ -22,7 +22,7 @@ app.use(
 
 app.use(
   cors({
-    origin: config.NODE_ENV === 'production' ? ['https://portaldata-ex.vercel.app'] : '*',
+    origin: ['http://localhost:5173', 'https://portaldata-ex.vercel.app'],
     methods: ['GET', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
