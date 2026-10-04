@@ -2,6 +2,10 @@ import swaggerJsdoc from 'swagger-jsdoc';
 import { config } from '../config/env';
 import path from 'path';
 
+function normalizePath(filePath: string): string {
+  return filePath.replace(/\\/g, '/');
+}
+
 const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.0',
@@ -172,10 +176,17 @@ const options: swaggerJsdoc.Options = {
     },
   },
   apis: [
-    path.join(process.cwd(), 'src/**/*.routes.ts'),
-    path.join(process.cwd(), 'src/server.ts'),
-    path.join(process.cwd(), 'dist/**/*.routes.js'),
-    path.join(process.cwd(), 'dist/server.js'),
+    normalizePath(path.resolve(process.cwd(), 'src/**/*.routes.ts')),
+
+    normalizePath(path.resolve(process.cwd(), 'src/app.ts')),
+
+    normalizePath(path.resolve(process.cwd(), 'src/server.ts')),
+
+    normalizePath(path.resolve(process.cwd(), 'dist/**/*.routes.js')),
+
+    normalizePath(path.resolve(process.cwd(), 'dist/app.js')),
+
+    normalizePath(path.resolve(process.cwd(), 'dist/server.js')),
   ],
 };
 
