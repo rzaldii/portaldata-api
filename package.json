@@ -11,6 +11,7 @@
     "build": "tsc",
     "vercel-build": "npm run build",
     "seed-cache": "ts-node src/scripts/seed-cache.ts",
+    "test:search": "ts-node src/scripts/verify-search.ts",
     "start": "node dist/server.js",
     "lint": "eslint src"
   },

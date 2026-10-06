@@ -442,6 +442,29 @@ portaldata-api/
 
 ---
 
+### 4.10 Script Otomasi & Verifikasi (`src/scripts/`)
+
+- **`seed-cache.ts`**: Script CLI mandiri untuk mengunduh, mentransformasikan, dan memperbarui snapshot lokal seluruh dataset dari API Kamasuta. Script ini:
+  - Mengambil seluruh 18.348 dataset dengan membagi kueri ke dalam 4 batch paralel (@ 5.000 data per batch) sehingga unduhan selesai dalam ~15 detik.
+  - Memetakan entitas mentah Kamasuta ke format `DatasetListItem` (lengkap dengan pembuatan slug unik).
+  - Menyimpan hasil pemetaan ke file snapshot [data/datasets-cache.json](file:///d:/INTERNSHIP/Code%20Project/portaldata-api/data/datasets-cache.json).
+  - Dapat dijalankan sewaktu-waktu melalui perintah: `npm run seed-cache`.
+- **`verify-search.ts`**: Script pengujian terotomatisasi (*automated test suite*) untuk memverifikasi integritas fungsi pencarian dataset dan pagination secara menyeluruh:
+  - *Test 1 (Default Browsing):* Memastikan 30 data kembali dengan total > 18.000 item saat tanpa filter pencarian.
+  - *Test 2 (Search Multi-Halaman):* Menguji pencarian kata kunci (contoh: *"kesehatan"*) pada Halaman 1 dan Halaman 2, memastikan Halaman 2 menyajikan data urutan 31–60 dengan tepat tanpa adanya tumpang tindih (*zero ID overlap*), serta memeriksa kesesuaian kata kunci pada judul, OPD, dan sumber data.
+  - *Test 3 (Filter Tahun):* Memverifikasi filter tahun spesifik (contoh: 2026).
+  - *Test 4 (Kombinasi Filter):* Memverifikasi kombinasi filter kata kunci dan tahun secara simultan.
+  - Mengukur latensi pencarian in-memory untuk memastikan waktu eksekusi tetap berada di bawah 10 ms.
+  - Dapat dieksekusi secara instan melalui perintah: `npm run test:search`.
+
+---
+
+### 4.11 Direktori Snapshot Cache (`data/`)
+
+- **`datasets-cache.json`**: File snapshot statis berukuran ~4.71 MB yang memuat representasi JSON lengkap dari seluruh 18.348 dataset publik yang telah terstruktur. Berfungsi sebagai Tier-2 cache storage yang dibaca seketika ke memori RAM `NodeCache` saat aplikasi melakukan *cold start* (< 10 ms), memastikan endpoint pencarian langsung siap melayani trafik pengguna tanpa jeda unduhan jaringan.
+
+---
+
 ## 5. Alur Kerja & Mekanisme Backend
 
 ### 5.1 Validasi Lingkungan Saat Startup (Fail-Fast)
@@ -717,7 +740,17 @@ Perintah ini akan menghubungi API Kamasuta, mengambil seluruh dataset secara par
 
 ---
 
-### 7.7 Pemeriksaan Kualitas Kode (Linting)
+### 7.7 Pengujian Fungsionalitas Pencarian Dataset
+
+Untuk menjalankan rangkaian pengujian terotomatisasi yang memverifikasi pagination multi-halaman, pencarian kata kunci, dan filter:
+
+```bash
+npm run test:search
+```
+
+---
+
+### 7.8 Pemeriksaan Kualitas Kode (Linting)
 
 Untuk memastikan kode tetap bersih dan mematuhi aturan standar yang telah ditetapkan:
 
@@ -727,7 +760,7 @@ npm run lint
 
 ---
 
-### 7.8 Deployment ke Vercel Serverless
+### 7.9 Deployment ke Vercel Serverless
 
 Proyek ini telah dikonfigurasi secara bawaan untuk dapat dideploy sebagai fungsi serverless di **Vercel**:
 
