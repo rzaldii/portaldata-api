@@ -1,9 +1,4 @@
-import {
-  type Request,
-  type Response,
-  type NextFunction,
-  type ErrorRequestHandler,
-} from 'express';
+import { type Request, type Response, type NextFunction, type ErrorRequestHandler } from 'express';
 import axios from 'axios';
 import { ZodError } from 'zod';
 import { config } from '../config/env';
@@ -17,7 +12,7 @@ export const errorHandler: ErrorRequestHandler = (
   _req: Request,
   res: Response,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _next: NextFunction,
+  _next: NextFunction
 ) => {
   // Zod validation errors
   if (err instanceof ZodError) {
@@ -32,8 +27,7 @@ export const errorHandler: ErrorRequestHandler = (
   // Axios errors (Kamasuta upstream errors)
   if (axios.isAxiosError(err)) {
     const status = err.response?.status ?? 502;
-    const upstreamMessage =
-      err.response?.data?.message ?? 'Upstream API error';
+    const upstreamMessage = err.response?.data?.message ?? 'Upstream API error';
 
     res.status(status).json({
       success: false,
@@ -50,8 +44,7 @@ export const errorHandler: ErrorRequestHandler = (
 
   // Custom app errors
   const statusCode = err.statusCode ?? 500;
-  const message =
-    statusCode === 500 ? 'Internal server error' : err.message;
+  const message = statusCode === 500 ? 'Internal server error' : err.message;
 
   res.status(statusCode).json({
     success: false,
