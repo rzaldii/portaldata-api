@@ -161,7 +161,8 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
 }> {
   const page = Math.max(1, parseInt(query.page ?? '1', 10));
   const perPage = Math.min(100, Math.max(1, parseInt(query.perPage ?? '15', 10)));
-  const cacheKey = `dataset:list:${page}:${perPage}:${query.search ?? ''}:${query.opd ?? ''}:${query.tahun ?? ''}`;
+  const sort = query.sort ?? 'latest';
+  const cacheKey = `dataset:list:${page}:${perPage}:${query.search ?? ''}:${query.opd ?? ''}:${query.tahun ?? ''}:${sort}`;
 
   const cached = cache.get<{
     data: DatasetListItem[];
@@ -209,6 +210,29 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
       items = items.filter((item) => String(item.tahun) === tahun);
     }
 
+    // SORTING
+    items = [...items];
+    if (sort === 'oldest') {
+      items.sort((a, b) => {
+        const tahunA = Number(a.tahun) || 0;
+        const tahunB = Number(b.tahun) || 0;
+        if (tahunA !== tahunB) return tahunA - tahunB;
+        return Number(a.id) - Number(b.id);
+      });
+    } else if (sort === 'az') {
+      items.sort((a, b) => a.judul.localeCompare(b.judul, 'id'));
+    } else if (sort === 'za') {
+      items.sort((a, b) => b.judul.localeCompare(a.judul, 'id'));
+    } else {
+      // 'latest' (default)
+      items.sort((a, b) => {
+        const tahunA = Number(a.tahun) || 0;
+        const tahunB = Number(b.tahun) || 0;
+        if (tahunA !== tahunB) return tahunB - tahunA;
+        return Number(b.id) - Number(a.id);
+      });
+    }
+
     const total = items.length;
     const totalPages = Math.ceil(total / perPage);
     const startIndex = (page - 1) * perPage;
@@ -249,6 +273,26 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
           item.opd.toLowerCase().includes(keyword) ||
           item.sumberData.toLowerCase().includes(keyword)
       );
+    }
+
+    if (sort === 'oldest') {
+      fallbackItems.sort((a, b) => {
+        const tahunA = Number(a.tahun) || 0;
+        const tahunB = Number(b.tahun) || 0;
+        if (tahunA !== tahunB) return tahunA - tahunB;
+        return Number(a.id) - Number(b.id);
+      });
+    } else if (sort === 'az') {
+      fallbackItems.sort((a, b) => a.judul.localeCompare(b.judul, 'id'));
+    } else if (sort === 'za') {
+      fallbackItems.sort((a, b) => b.judul.localeCompare(a.judul, 'id'));
+    } else {
+      fallbackItems.sort((a, b) => {
+        const tahunA = Number(a.tahun) || 0;
+        const tahunB = Number(b.tahun) || 0;
+        if (tahunA !== tahunB) return tahunB - tahunA;
+        return Number(b.id) - Number(a.id);
+      });
     }
 
     return {

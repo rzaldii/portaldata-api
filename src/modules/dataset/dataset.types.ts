@@ -53,4 +53,5 @@ export interface DatasetListQuery {
   search?: string;
   opd?: string;
   tahun?: string;
+  sort?: string;
 }
