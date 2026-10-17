@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import path from 'path';
 // import swaggerUi from 'swagger-ui-express';
 
 import { config } from './config/env';
@@ -31,6 +32,9 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
+
+// Serve static images
+app.use('/static', express.static(path.join(process.cwd(), 'static')));
 
 app.get('/api-docs', (_req, res) => {
   res.send(`

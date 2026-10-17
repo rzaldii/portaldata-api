@@ -1,4 +1,5 @@
 import { getDbPool } from '../../../config/database';
+import { getImageUrl } from '../../../utils/image';
 import type { UmkmProduct, UmkmStore, UmkmProductQuery, UmkmStoreQuery } from './umkm.types';
 
 interface PaginatedResponse<T> {
@@ -77,10 +78,16 @@ export async function getUmkmProducts(query: UmkmProductQuery): Promise<Paginate
   
   const dataResult = await pool.query<UmkmProduct>(dataQuery, [...values, perPage, offset]);
 
+  // Transform image_url to public URLs
+  const productsWithImages = dataResult.rows.map(product => ({
+    ...product,
+    image_url: getImageUrl(product.image_url),
+  }));
+
   const totalPages = Math.ceil(total / perPage);
 
   return {
-    data: dataResult.rows,
+    data: productsWithImages,
     meta: {
       total,
       page,
@@ -156,10 +163,16 @@ export async function getUmkmStores(query: UmkmStoreQuery): Promise<PaginatedRes
   
   const dataResult = await pool.query<UmkmStore>(dataQuery, [...values, perPage, offset]);
 
+  // Transform image_url to public URLs
+  const storesWithImages = dataResult.rows.map(store => ({
+    ...store,
+    image_url: getImageUrl(store.image_url),
+  }));
+
   const totalPages = Math.ceil(total / perPage);
 
   return {
-    data: dataResult.rows,
+    data: storesWithImages,
     meta: {
       total,
       page,
