@@ -438,7 +438,20 @@ portaldata-api/
   - `buildBarOption()`, `buildLineOption()`, `buildPieOption()`, `buildRankingOption()`: Menghasilkan objek konfigurasi JSON lengkap (title, tooltip, legend, grid, xAxis, yAxis, series) yang kompatibel 100% dengan library **Apache ECharts** di frontend Vue.
 
 #### F. Modul Dashboard (`src/modules/dashboard/`)
-- **`dashboard.routes.ts`**: Rute placeholder `GET /api/v1/dashboard` yang menyajikan daftar dashboard spesifik (Dashboard Standar Pelayanan Minimal/SPM, Dashboard Harga Komoditas, dan Dashboard Sebaran UMKM) yang siap dikembangkan lebih lanjut sesuai kebutuhan dinas.
+- **`dashboard.routes.ts`**: Rute placeholder `GET /api/v1/dashboard` yang menyajikan daftar dashboard spesifik (Dashboard Standar Pelayanan Minimal/SPM, Dashboard Harga Komoditas, Dashboard Sebaran UMKM, dan Dashboard Katalog Produk UMKM) yang siap dikembangkan lebih lanjut sesuai kebutuhan dinas.
+
+#### G. Modul UMKM (`src/modules/umkm/`)
+- **`umkm.types.ts`**: Definisi tipe data untuk produk UMKM (`UmkmProduct`) dan toko UMKM (`UmkmStore`), beserta query parameter untuk filtering dan pagination.
+- **`umkm.routes.ts`**: Menangani endpoint:
+  - `GET /api/v1/dashboard/katalog-produk-umkm/products`: Katalog produk UMKM dengan pagination, search, filter marketplace, dan sorting.
+  - `GET /api/v1/dashboard/katalog-produk-umkm/stores`: Katalog toko UMKM dengan pagination, search, filter marketplace, dan sorting.
+- **`umkm.controller.ts`**: Controller untuk handling request dan response katalog produk dan toko UMKM.
+- **`umkm.service.ts`**: Logika bisnis query database PostgreSQL:
+  - Filter marketplace (Tokopedia, Shopee, atau semua)
+  - Pencarian partial match di nama produk, nama toko, atau kombinasi keduanya
+  - Sorting berdasarkan rating (tertinggi/terendah) dan jumlah terjual (tertinggi/terendah)
+  - Default sorting: rating DESC, sold_count DESC
+  - Pagination dengan metadata lengkap (total, page, perPage, totalPages)
 
 ---
 
@@ -625,6 +638,8 @@ Dokumentasi interaktif Swagger dapat diakses melalui browser pada URL:
 | `GET` | `/api/v1/datasets/:slug/metadata` | **Metadata komprehensif** (indikator, parameter, sumber data) | `200`, `404`, `502` |
 | `GET` | `/api/v1/datasets/:slug/chart` | **Konfigurasi Apache ECharts**.<br/>*Query param:* `type` (`bar`, `line`, `pie`, `ranking`) | `200`, `404`, `502` |
 | `GET` | `/api/v1/dashboard` | **Daftar custom dashboard** (SPM, Harga, UMKM) | `200` |
+| `GET` | `/api/v1/dashboard/katalog-produk-umkm/products` | **Katalog produk UMKM**.<br/>*Query params:* `page` (default 1), `perPage` (default 20), `search`, `marketplace` (semua/tokopedia/shopee), `sort` (rating_desc/rating_asc/sold_desc/sold_asc) | `200`, `500` |
+| `GET` | `/api/v1/dashboard/katalog-produk-umkm/stores` | **Katalog toko UMKM**.<br/>*Query params:* `page` (default 1), `perPage` (default 20), `search`, `marketplace` (semua/tokopedia/shopee), `sort` (rating_desc/rating_asc/sold_desc/sold_asc) | `200`, `500` |
 
 ---
 
@@ -685,7 +700,17 @@ KAMASUTA_BASE_URL=https://kamasuta.malangkab.go.id/api
 # Akun Akses API Kamasuta (Dapatkan dari pengelola / dinas)
 KAMASUTA_EMAIL=email_akun_kamasuta_anda@malangkab.go.id
 KAMASUTA_PASSWORD=password_kamasuta_anda
+
+# Database PostgreSQL (untuk fitur Katalog Produk UMKM)
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=password_database_anda
+DB_NAME=portaldata
 ```
+
+> [!NOTE]
+> Fitur **Dashboard Katalog Produk UMKM** memerlukan koneksi database PostgreSQL. Pastikan database sudah dibuat dan tabel `umkm_products` serta `umkm_stores` sudah di-setup sesuai schema yang tersedia di dokumentasi.
 
 > [!WARNING]
 > Jangan pernah mengunggah (commit) file `.env` asli yang berisi kata sandi ke dalam repositori publik (Git). Pastikan file `.env` sudah masuk ke dalam `.gitignore`.

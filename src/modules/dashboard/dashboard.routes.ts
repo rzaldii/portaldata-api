@@ -1,4 +1,5 @@
 import { Router, type Request, type Response } from 'express';
+import umkmRoutes from './umkm/umkm.routes';
 
 const router = Router();
 
@@ -56,10 +57,18 @@ router.get('/', (_req: Request, res: Response) => {
         nama: 'Dashboard Sebaran UMKM',
         path: '/api/v1/dashboard/sebaran-umkm',
       },
+      {
+        id: 'katalog-produk-umkm',
+        nama: 'Dashboard Katalog Produk UMKM',
+        path: '/api/v1/dashboard/katalog-produk-umkm',
+      },
     ],
     message:
       'Dashboard custom akan diimplementasikan sesuai kebutuhan supervisor.',
   });
 });
+
+// Sub-route: Katalog Produk UMKM
+router.use('/katalog-produk-umkm', umkmRoutes);
 
 export default router;

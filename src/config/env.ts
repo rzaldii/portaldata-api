@@ -16,6 +16,14 @@ const envSchema = z.object({
   KAMASUTA_PASSWORD: z.string().min(1, {
     message: 'KAMASUTA_PASSWORD is required',
   }),
+  DB_HOST: z.string().default('localhost'),
+  DB_PORT: z
+    .string()
+    .default('5432')
+    .transform((val) => parseInt(val, 10)),
+  DB_USER: z.string().min(1, { message: 'DB_USER is required' }),
+  DB_PASSWORD: z.string().min(1, { message: 'DB_PASSWORD is required' }),
+  DB_NAME: z.string().min(1, { message: 'DB_NAME is required' }),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
