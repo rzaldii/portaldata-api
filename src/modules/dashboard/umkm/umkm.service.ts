@@ -26,6 +26,9 @@ export async function getUmkmProducts(query: UmkmProductQuery): Promise<Paginate
   const values: unknown[] = [];
   let paramIndex = 1;
 
+  // Only show products with images
+  conditions.push(`image_url NOT LIKE '%https%' AND image_url NOT LIKE '%jpg%'`);
+
   // Filter by marketplace
   if (query.marketplace && query.marketplace !== 'semua') {
     conditions.push(`marketplace ILIKE $${paramIndex}`);

@@ -18,12 +18,17 @@ const app = express();
 app.use(
   helmet({
     contentSecurityPolicy: false,
+    crossOriginResourcePolicy: false,
   })
 );
 
 app.use(
   cors({
-    origin: ['http://localhost:5173', 'https://portaldata-ex.vercel.app'],
+    origin: [
+      'http://localhost:5173',
+      'http://localhost:4173',
+      'https://portaldata-ex.vercel.app',
+    ],
     methods: ['GET', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
