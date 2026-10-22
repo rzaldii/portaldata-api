@@ -2,6 +2,8 @@ node_modules/
 
 dist/
 
+screenshot/
+
 .env
 .env.*
 !.env.example

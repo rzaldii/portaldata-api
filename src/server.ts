@@ -1,6 +1,7 @@
 import 'dotenv/config';
 
 import app from './app';
+// import publicationRouter from './modules/publication/publication.router';
 import { config } from './config/env';
 import { preloadDatasets, syncDatasetsFromKamasuta } from './modules/dataset/dataset.service';
 

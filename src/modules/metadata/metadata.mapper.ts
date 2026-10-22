@@ -1,4 +1,4 @@
-import type { KamasutaIndikatorItem, KamasutaSumberDataItem, KamasutaParameterItem } from '../kamasuta/kamasuta.types';
+import type { KamasutaIndikatorItem, KamasutaSumberDataItem } from '../kamasuta/kamasuta.types';
 import type { MetadataIndikator, MetadataSumberData, MetadataParameter } from './metadata.types';
 import { NOT_AVAILABLE } from './metadata.types';
 
@@ -18,8 +18,7 @@ export function mapSumberData(raw: KamasutaSumberDataItem): MetadataSumberData {
 }
 
 export function mapParameter(
-  raw: string,
-  index: number
+  raw: string
 ): MetadataParameter {
 
   return {

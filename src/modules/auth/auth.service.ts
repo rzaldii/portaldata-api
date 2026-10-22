@@ -9,9 +9,6 @@ const authState: AuthState = {
   expiresAt: null,
 };
 
-const httpsAgent = new https.Agent({
-  rejectUnauthorized: false,
-});
 
 /**
  * Login to Kamasuta API and store token in memory.
@@ -41,8 +38,8 @@ export async function login(): Promise<string> {
     console.log('Kamasuta authentication successful');
 
     return token;
-  } catch (error: any) {
-    console.log(error.message);
+  } catch (error: unknown) {
+    console.log(error instanceof Error ? error.message : String(error));
 
     throw error;
   }

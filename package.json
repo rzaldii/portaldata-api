@@ -9,13 +9,16 @@
   "scripts": {
     "dev": "nodemon",
     "build": "tsc",
-    "vercel-build": "npm run build",
+    "vercel-build": "prisma generate && npm run build",
+    "db:seed": "ts-node prisma/seed.ts",
+    "db:seed-publications": "ts-node prisma/seed-publications.ts",
     "seed-cache": "ts-node src/scripts/seed-cache.ts",
     "test:search": "ts-node src/scripts/verify-search.ts",
     "start": "node dist/server.js",
     "lint": "eslint src"
   },
   "dependencies": {
+    "@prisma/client": "^5.19.0",
     "@types/pg": "^8.23.1",
     "axios": "^1.7.2",
     "cors": "^2.8.5",
@@ -38,8 +41,12 @@
     "@types/swagger-ui-express": "^4.1.6",
     "eslint": "^10.9.1",
     "nodemon": "^3.1.4",
+    "prisma": "^5.19.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.69.0"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
   }
 }

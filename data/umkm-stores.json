@@ -1,0 +1,3143 @@
+[
+  {
+    "id": 1,
+    "store_url": "https://www.tokopedia.com/keripik-buah-premium",
+    "image_url": "store_1.webp",
+    "store_name": "Keripik buah premium",
+    "rating": 4.5,
+    "sold_count": 393,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 2,
+    "store_url": "https://www.tokopedia.com/jajamal-snack",
+    "image_url": "store_2.webp",
+    "store_name": "Jajamal Snack",
+    "rating": 4.6,
+    "sold_count": 23000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 3,
+    "store_url": "https://www.tokopedia.com/panjifood",
+    "image_url": "store_3.webp",
+    "store_name": "Grosir keripik buah",
+    "rating": 4.9,
+    "sold_count": 25000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 4,
+    "store_url": "https://www.tokopedia.com/juragankopigiras",
+    "image_url": "store_4.webp",
+    "store_name": "Toko Hafar",
+    "rating": 4.8,
+    "sold_count": 4278,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 5,
+    "store_url": "https://www.tokopedia.com/fruget-chips-ms",
+    "image_url": "store_5.webp",
+    "store_name": "Fruget Chips MS",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 6,
+    "store_url": "https://www.tokopedia.com/jajanan-khas-malang",
+    "image_url": "store_6.webp",
+    "store_name": "Jajanan Khas Malang",
+    "rating": 5,
+    "sold_count": 19,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 7,
+    "store_url": "https://www.tokopedia.com/sumbermaniss",
+    "image_url": "store_7.webp",
+    "store_name": "Sumber Manis Oleh Oleh Malang",
+    "rating": 4.8,
+    "sold_count": 112000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 8,
+    "store_url": "https://www.tokopedia.com/dutachips",
+    "image_url": "store_8.webp",
+    "store_name": "kafkachips",
+    "rating": 4.9,
+    "sold_count": 3709,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 9,
+    "store_url": "https://www.tokopedia.com/dian-jaya-snack2",
+    "image_url": "store_9.webp",
+    "store_name": "DIAN JAYA SNACK2",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 10,
+    "store_url": "https://www.tokopedia.com/topnutz",
+    "image_url": "store_10.webp",
+    "store_name": "TOPnutz",
+    "rating": 4.9,
+    "sold_count": 1772,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 11,
+    "store_url": "https://www.tokopedia.com/barokah-halalan-food",
+    "image_url": "store_11.webp",
+    "store_name": "Barokah Halalan Food",
+    "rating": 4.5,
+    "sold_count": 874,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 12,
+    "store_url": "https://www.tokopedia.com/butikcemilan",
+    "image_url": "store_12.webp",
+    "store_name": "butikcemilan",
+    "rating": 4.7,
+    "sold_count": 4743,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 13,
+    "store_url": "https://www.tokopedia.com/dnk-snack",
+    "image_url": "store_13.webp",
+    "store_name": "DNK GROSIR KERIPIK BUAH&SAYUR",
+    "rating": 4.9,
+    "sold_count": 13000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 14,
+    "store_url": "https://www.tokopedia.com/kusukakurasa",
+    "image_url": "store_14.webp",
+    "store_name": "SUKA RASA MALANG",
+    "rating": 5,
+    "sold_count": 226,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 15,
+    "store_url": "https://www.tokopedia.com/toko-larissoo",
+    "image_url": "store_15.webp",
+    "store_name": "TOKO LARISSOO",
+    "rating": 4.9,
+    "sold_count": 1833,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 16,
+    "store_url": "https://www.tokopedia.com/soya-kres",
+    "image_url": "store_16.webp",
+    "store_name": "Soya Kres",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 17,
+    "store_url": "https://www.tokopedia.com/emaknyus-388",
+    "image_url": "store_17.webp",
+    "store_name": "emaknyus",
+    "rating": 4.7,
+    "sold_count": 850,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 18,
+    "store_url": "https://www.tokopedia.com/new-ikilo-malang",
+    "image_url": "store_18.webp",
+    "store_name": "NEW IKILO MALANG",
+    "rating": 4.8,
+    "sold_count": 2809,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 19,
+    "store_url": "https://www.tokopedia.com/gurih-mimpi",
+    "image_url": "store_19.webp",
+    "store_name": "Gurih Mimpi",
+    "rating": 3.3,
+    "sold_count": 417,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 20,
+    "store_url": "https://www.tokopedia.com/kena-chips",
+    "image_url": "store_20.webp",
+    "store_name": "Kena Chips",
+    "rating": 4.7,
+    "sold_count": 5331,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 21,
+    "store_url": "https://www.tokopedia.com/toko-kharomain",
+    "image_url": "store_21.webp",
+    "store_name": "toko kharomain",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 22,
+    "store_url": "https://www.tokopedia.com/safinatunnajah18",
+    "image_url": "store_22.webp",
+    "store_name": "safinatunnajah18",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 23,
+    "store_url": "https://www.tokopedia.com/hanayani",
+    "image_url": "store_23.webp",
+    "store_name": "hanayani",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 24,
+    "store_url": "https://www.tokopedia.com/bumi-haromain59",
+    "image_url": "store_24.webp",
+    "store_name": "Bumi haromain59",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 25,
+    "store_url": "https://www.tokopedia.com/zilvana-putry",
+    "image_url": "store_25.webp",
+    "store_name": "Zilvana putry",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 26,
+    "store_url": "https://www.tokopedia.com/rosita5758",
+    "image_url": "store_26.webp",
+    "store_name": "Rosita5758",
+    "rating": 5,
+    "sold_count": 39,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 27,
+    "store_url": "https://www.tokopedia.com/qiowolshop",
+    "image_url": "store_27.webp",
+    "store_name": "Ocamilan Malang",
+    "rating": 4.9,
+    "sold_count": 245,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 28,
+    "store_url": "https://www.tokopedia.com/qsuka-snack-145",
+    "image_url": "store_28.webp",
+    "store_name": "Qsuka Snack",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 29,
+    "store_url": "https://www.tokopedia.com/vema-snack--cookies",
+    "image_url": "store_29.webp",
+    "store_name": "Vema Snack & Cookies",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 30,
+    "store_url": "https://www.tokopedia.com/temil-temannyemil",
+    "image_url": "store_30.webp",
+    "store_name": "temil temannyemil",
+    "rating": 4.7,
+    "sold_count": 248000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 31,
+    "store_url": "https://www.tokopedia.com/mantasta",
+    "image_url": "store_31.webp",
+    "store_name": "MANTASTA Q",
+    "rating": 4.9,
+    "sold_count": 116,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 32,
+    "store_url": "https://www.tokopedia.com/nabilafood",
+    "image_url": "store_32.webp",
+    "store_name": "Oleh-oleh Malang NABILA FOOD",
+    "rating": 4.9,
+    "sold_count": 1071,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 33,
+    "store_url": "https://www.tokopedia.com/picashopgrosir-malang",
+    "image_url": "store_33.webp",
+    "store_name": "picashopGrosir malang",
+    "rating": 5,
+    "sold_count": 2562,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 34,
+    "store_url": "https://www.tokopedia.com/taubakhuhah",
+    "image_url": "store_34.webp",
+    "store_name": "Taubak Huhah Snack",
+    "rating": 4.8,
+    "sold_count": 56000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 35,
+    "store_url": "https://www.tokopedia.com/owner-xpress-temil",
+    "image_url": "store_35.webp",
+    "store_name": "OWNER XPRESS TEMIL",
+    "rating": 4.8,
+    "sold_count": 19000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 36,
+    "store_url": "https://www.tokopedia.com/batrisyiaherbal-jatim",
+    "image_url": "store_36.webp",
+    "store_name": "batrisyiaherbal jatim",
+    "rating": 4.7,
+    "sold_count": 2588,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 37,
+    "store_url": "https://www.tokopedia.com/njajansehat",
+    "image_url": "store_37.webp",
+    "store_name": "Njajansehat",
+    "rating": 4.6,
+    "sold_count": 50000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 38,
+    "store_url": "https://www.tokopedia.com/aira-keripik-malang",
+    "image_url": "store_38.webp",
+    "store_name": "Aira Keripik Malang",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 39,
+    "store_url": "https://www.tokopedia.com/officialbangbana",
+    "image_url": "store_39.webp",
+    "store_name": "Bang Bana",
+    "rating": 4.9,
+    "sold_count": 80000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 40,
+    "store_url": "https://www.tokopedia.com/arbaechye",
+    "image_url": "store_40.webp",
+    "store_name": "Arbaechye",
+    "rating": 5,
+    "sold_count": 24,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 41,
+    "store_url": "https://www.tokopedia.com/tegastrinandoo",
+    "image_url": "store_41.webp",
+    "store_name": "Tegastrinandoo",
+    "rating": 5,
+    "sold_count": 133,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 42,
+    "store_url": "https://www.tokopedia.com/archive-oleh2khasmalang",
+    "image_url": "store_42.webp",
+    "store_name": "toko krisna",
+    "rating": 4.6,
+    "sold_count": 157000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 43,
+    "store_url": "https://www.tokopedia.com/keripik-buah-kripstar",
+    "image_url": "store_43.webp",
+    "store_name": "Keripik Buah KripStar",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 44,
+    "store_url": "https://www.tokopedia.com/filosoficafe",
+    "image_url": "store_44.webp",
+    "store_name": "Filo Coffee Roaster",
+    "rating": 5,
+    "sold_count": 8692,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 45,
+    "store_url": "https://www.tokopedia.com/coffeengalam",
+    "image_url": "store_45.webp",
+    "store_name": "Coffee Ngalam",
+    "rating": 4.9,
+    "sold_count": 13000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 46,
+    "store_url": "https://www.tokopedia.com/suko-coffee",
+    "image_url": "store_46.webp",
+    "store_name": "Suko Coffee",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 47,
+    "store_url": "https://www.tokopedia.com/coffetour",
+    "image_url": "store_47.webp",
+    "store_name": "Coffeetour",
+    "rating": 4.9,
+    "sold_count": 3280,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 48,
+    "store_url": "https://www.tokopedia.com/magani-coffee",
+    "image_url": "store_48.webp",
+    "store_name": "Magani Coffee",
+    "rating": 4.9,
+    "sold_count": 5681,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 49,
+    "store_url": "https://www.tokopedia.com/belioagee",
+    "image_url": "store_49.webp",
+    "store_name": "belioagee",
+    "rating": 4,
+    "sold_count": 482,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 50,
+    "store_url": "https://www.tokopedia.com/rifai-kopi-khas-ndeso",
+    "image_url": "store_50.webp",
+    "store_name": "Rifai kopi khas ndeso",
+    "rating": 5,
+    "sold_count": 16,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 51,
+    "store_url": "https://www.tokopedia.com/sadaya-cr",
+    "image_url": "store_51.webp",
+    "store_name": "Toko Kopi Sadaya",
+    "rating": 5,
+    "sold_count": 62,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 52,
+    "store_url": "https://www.tokopedia.com/kopi-malang-trijoyo",
+    "image_url": "store_52.webp",
+    "store_name": "KOPI MALANG TRIJOYO",
+    "rating": 4.9,
+    "sold_count": 94,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 53,
+    "store_url": "https://www.tokopedia.com/caffee-roastery",
+    "image_url": "store_53.webp",
+    "store_name": "Caffee roastery",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 54,
+    "store_url": "https://www.tokopedia.com/rihaa-store",
+    "image_url": "store_54.webp",
+    "store_name": "RIHAA Store",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 55,
+    "store_url": "https://www.tokopedia.com/kopi-mertua",
+    "image_url": "store_55.webp",
+    "store_name": "Kopi Mertua",
+    "rating": 5,
+    "sold_count": 135,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 56,
+    "store_url": "https://www.tokopedia.com/freshcaff",
+    "image_url": "store_56.webp",
+    "store_name": "FreshCaff Kopi Arabika Robusta",
+    "rating": 4.9,
+    "sold_count": 5857,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 57,
+    "store_url": "https://www.tokopedia.com/aghniastr",
+    "image_url": "store_57.webp",
+    "store_name": "Aghnia.str",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 58,
+    "store_url": "https://www.tokopedia.com/kopimalangdampit",
+    "image_url": "store_58.webp",
+    "store_name": "kopi malang dampit",
+    "rating": 4.9,
+    "sold_count": 3133,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 59,
+    "store_url": "https://www.tokopedia.com/kopi-mahagading",
+    "image_url": "store_59.webp",
+    "store_name": "KOPI MAHAGADING",
+    "rating": 4.9,
+    "sold_count": 14000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 60,
+    "store_url": "https://www.tokopedia.com/allysstr",
+    "image_url": "store_60.webp",
+    "store_name": "allysstr",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 61,
+    "store_url": "https://www.tokopedia.com/mbako-asik",
+    "image_url": "store_61.webp",
+    "store_name": "Mbako Asik",
+    "rating": 5,
+    "sold_count": 2,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 62,
+    "store_url": "https://www.tokopedia.com/lina-jaya-store-828",
+    "image_url": "store_62.webp",
+    "store_name": "LINA JAYA STORE",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 63,
+    "store_url": "https://www.tokopedia.com/trader-coffee-nusantara",
+    "image_url": "store_63.webp",
+    "store_name": "Trader Coffee Nusantara",
+    "rating": 4.8,
+    "sold_count": 3318,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 64,
+    "store_url": "https://www.tokopedia.com/kopi-murah",
+    "image_url": "store_64.webp",
+    "store_name": "Kopi Murah_NEW",
+    "rating": 4.4,
+    "sold_count": 325,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 65,
+    "store_url": "https://www.tokopedia.com/kopi-alam-dampit",
+    "image_url": "store_65.webp",
+    "store_name": "Kopi Alam Dampit",
+    "rating": 5,
+    "sold_count": 104,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 66,
+    "store_url": "https://www.tokopedia.com/queensha57",
+    "image_url": "store_66.webp",
+    "store_name": "Queensha57",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 67,
+    "store_url": "https://www.tokopedia.com/kopitoser48",
+    "image_url": "store_67.webp",
+    "store_name": "Kopi toser48",
+    "rating": 4.9,
+    "sold_count": 995,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 68,
+    "store_url": "https://www.tokopedia.com/media-gus-iqdam",
+    "image_url": "store_68.webp",
+    "store_name": "Media Gus Iqdam",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 69,
+    "store_url": "https://www.tokopedia.com/nosakay-coffee",
+    "image_url": "store_69.webp",
+    "store_name": "Nosakay Coffee",
+    "rating": 5,
+    "sold_count": 1,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 70,
+    "store_url": "https://www.tokopedia.com/kopi-buah-tani",
+    "image_url": "store_70.webp",
+    "store_name": "Kopi buah tani",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 71,
+    "store_url": "https://www.tokopedia.com/unikof",
+    "image_url": "store_71.webp",
+    "store_name": "Unikof",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 72,
+    "store_url": "https://www.tokopedia.com/adi-grocery",
+    "image_url": "store_72.webp",
+    "store_name": "ADI GROCERY",
+    "rating": 5,
+    "sold_count": 5306,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 73,
+    "store_url": "https://www.tokopedia.com/cangkirdampit20",
+    "image_url": "store_73.webp",
+    "store_name": "Cangkirdampit2.0",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 74,
+    "store_url": "https://www.tokopedia.com/tokokopini",
+    "image_url": "store_74.webp",
+    "store_name": "Toko Kopi Kopini",
+    "rating": 5,
+    "sold_count": 62,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 75,
+    "store_url": "https://www.tokopedia.com/haribaik-coffeeco",
+    "image_url": "store_75.webp",
+    "store_name": "HariBaik Coffee.Co",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 76,
+    "store_url": "https://www.tokopedia.com/berkah17-store",
+    "image_url": "store_76.webp",
+    "store_name": "BERKAH17 store",
+    "rating": 5,
+    "sold_count": 124,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 77,
+    "store_url": "https://www.tokopedia.com/h-dist-store",
+    "image_url": "store_77.webp",
+    "store_name": "H-DIST STORE",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 78,
+    "store_url": "https://www.tokopedia.com/charles-yudha",
+    "image_url": "store_78.webp",
+    "store_name": "Charles Yudha",
+    "rating": 5,
+    "sold_count": 101,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 79,
+    "store_url": "https://www.tokopedia.com/wijayasayur",
+    "image_url": "store_79.webp",
+    "store_name": "Wijayasayur",
+    "rating": 5,
+    "sold_count": 916,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 80,
+    "store_url": "https://www.tokopedia.com/ladakustore",
+    "image_url": "store_80.webp",
+    "store_name": "AL. Baraka",
+    "rating": 5,
+    "sold_count": 559,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 81,
+    "store_url": "https://www.tokopedia.com/bangsawan-roastery",
+    "image_url": "store_81.webp",
+    "store_name": "Bangsawan Roastery",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 82,
+    "store_url": "https://www.tokopedia.com/lentera-asia",
+    "image_url": "store_82.webp",
+    "store_name": "Lentera Asia",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 83,
+    "store_url": "https://www.tokopedia.com/berkah-jaya-alodi",
+    "image_url": "store_83.webp",
+    "store_name": "Berkah Jaya Alodi",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 84,
+    "store_url": "https://www.tokopedia.com/manshirin",
+    "image_url": "store_84.webp",
+    "store_name": "Manshirin",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 85,
+    "store_url": "https://www.tokopedia.com/bludroasterei",
+    "image_url": "store_85.webp",
+    "store_name": "BLUDROASTEREI",
+    "rating": 5,
+    "sold_count": 41,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 86,
+    "store_url": "https://www.tokopedia.com/kopi-glory-galeri",
+    "image_url": "store_86.webp",
+    "store_name": "kopi glory galeri",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 87,
+    "store_url": "https://www.tokopedia.com/wmkopi",
+    "image_url": "store_87.webp",
+    "store_name": "WM PIJI SEMERU",
+    "rating": 4.9,
+    "sold_count": 1962,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 88,
+    "store_url": "https://www.tokopedia.com/kelpiinn",
+    "image_url": "store_88.webp",
+    "store_name": "Kelpiinn",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 89,
+    "store_url": "https://www.tokopedia.com/rosna-ngalam",
+    "image_url": "store_89.webp",
+    "store_name": "Rosna Ngalam",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 90,
+    "store_url": "https://www.tokopedia.com/mas-dans-olshop",
+    "image_url": "store_90.webp",
+    "store_name": "Mas Dans Olshop",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 91,
+    "store_url": "https://www.tokopedia.com/bubuk-kopi-malang",
+    "image_url": "store_91.webp",
+    "store_name": "BUBUK KOPI MALANG",
+    "rating": 4.7,
+    "sold_count": 129,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 92,
+    "store_url": "https://www.tokopedia.com/warkop-fotokopi",
+    "image_url": "store_92.webp",
+    "store_name": "WARKOP FOTOKOPI",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 93,
+    "store_url": "https://www.tokopedia.com/aiskafarm",
+    "image_url": "store_93.webp",
+    "store_name": "Aiskafarm",
+    "rating": 5,
+    "sold_count": 807,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 94,
+    "store_url": "https://www.tokopedia.com/azrialhondakepanjen",
+    "image_url": "store_94.webp",
+    "store_name": "azrialhondakepanjen",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 95,
+    "store_url": "https://www.tokopedia.com/sihwo-coffee-shop",
+    "image_url": "store_95.webp",
+    "store_name": "Sihwo Coffee Shop",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 96,
+    "store_url": "https://www.tokopedia.com/berkahcod2nd",
+    "image_url": "store_96.webp",
+    "store_name": "Berkahcod2nd",
+    "rating": 4.2,
+    "sold_count": 642,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 97,
+    "store_url": "https://www.tokopedia.com/warungindut",
+    "image_url": "store_97.webp",
+    "store_name": "WarungIndut",
+    "rating": 4.9,
+    "sold_count": 3386,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 98,
+    "store_url": "https://www.tokopedia.com/toko-masduki",
+    "image_url": "store_98.webp",
+    "store_name": "TOKO MASDUKI",
+    "rating": 4.8,
+    "sold_count": 398,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 99,
+    "store_url": "https://www.tokopedia.com/slcoffeestore",
+    "image_url": "store_99.webp",
+    "store_name": "SL Coffee Store",
+    "rating": 4.9,
+    "sold_count": 53000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 100,
+    "store_url": "https://www.tokopedia.com/pojok-minum",
+    "image_url": "store_100.webp",
+    "store_name": "Pojok Minum",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 101,
+    "store_url": "https://www.tokopedia.com/archive-myeshahome",
+    "image_url": "store_101.webp",
+    "store_name": "Myesha HomeDecor",
+    "rating": 4.7,
+    "sold_count": 7788,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 102,
+    "store_url": "https://www.tokopedia.com/natural-beautify",
+    "image_url": "store_102.webp",
+    "store_name": "Natural Beautify",
+    "rating": 4.7,
+    "sold_count": 849000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 103,
+    "store_url": "https://www.tokopedia.com/segarasa-hot",
+    "image_url": "store_103.webp",
+    "store_name": "Segarasa Hot",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 104,
+    "store_url": "https://www.tokopedia.com/fuzha-store1",
+    "image_url": "store_104.webp",
+    "store_name": "fuzha store1",
+    "rating": 4.8,
+    "sold_count": 19000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 105,
+    "store_url": "https://www.tokopedia.com/diasena-395",
+    "image_url": "store_105.webp",
+    "store_name": "DIASENA",
+    "rating": 5,
+    "sold_count": 13,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 106,
+    "store_url": "https://www.tokopedia.com/toko-alminan",
+    "image_url": "store_106.webp",
+    "store_name": "toko alminan",
+    "rating": 4.8,
+    "sold_count": 30000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 107,
+    "store_url": "https://www.tokopedia.com/taya-herbal-vinegar",
+    "image_url": "store_107.webp",
+    "store_name": "Taya herbal vinegar",
+    "rating": 4.8,
+    "sold_count": 23000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 108,
+    "store_url": "https://www.tokopedia.com/makkataofficial",
+    "image_url": "store_108.webp",
+    "store_name": "makkataofficial",
+    "rating": 4.7,
+    "sold_count": 43000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 109,
+    "store_url": "https://www.tokopedia.com/herbaofficialshop",
+    "image_url": "store_109.webp",
+    "store_name": "herbaofficialshop",
+    "rating": 4.8,
+    "sold_count": 54000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 110,
+    "store_url": "https://www.tokopedia.com/umkm-batubatu",
+    "image_url": "store_110.webp",
+    "store_name": "UMKM BATUBATU",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 111,
+    "store_url": "https://www.tokopedia.com/rumah-kue-obby",
+    "image_url": "store_111.webp",
+    "store_name": "rumah kue obby",
+    "rating": 4.6,
+    "sold_count": 7323,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 112,
+    "store_url": "https://www.tokopedia.com/ikfi-zulaiha",
+    "image_url": "store_112.webp",
+    "store_name": "ikfi zulaiha",
+    "rating": 5,
+    "sold_count": 75,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 113,
+    "store_url": "https://www.tokopedia.com/happyfamilygrosir",
+    "image_url": "store_113.webp",
+    "store_name": "HappyFamily.Grosir",
+    "rating": 4.8,
+    "sold_count": 591,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 114,
+    "store_url": "https://www.tokopedia.com/rizquna-vinegar",
+    "image_url": "store_114.webp",
+    "store_name": "RIZQUNA VINEGAR",
+    "rating": 4.8,
+    "sold_count": 22000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 115,
+    "store_url": "https://www.tokopedia.com/griya-oleh-oleh-suwaru-malang",
+    "image_url": "store_115.webp",
+    "store_name": "GRIYA OLEH-OLEH SUWARU MALANG",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 116,
+    "store_url": "https://www.tokopedia.com/rym-store-ofc",
+    "image_url": "store_116.webp",
+    "store_name": "RYM Store Ofc",
+    "rating": 4.8,
+    "sold_count": 15000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 117,
+    "store_url": "https://www.tokopedia.com/gudangeapel",
+    "image_url": "store_117.webp",
+    "store_name": "GUDANGE.APEL",
+    "rating": 4.9,
+    "sold_count": 6384,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 118,
+    "store_url": "https://www.tokopedia.com/dawa-herbal",
+    "image_url": "store_118.webp",
+    "store_name": "DAWA' HERBAL",
+    "rating": 4.8,
+    "sold_count": 894,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 119,
+    "store_url": "https://www.tokopedia.com/alla-mart",
+    "image_url": "store_119.webp",
+    "store_name": "Alla Mart",
+    "rating": 5,
+    "sold_count": 267,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 120,
+    "store_url": "https://www.tokopedia.com/adzel-vinegar",
+    "image_url": "store_120.webp",
+    "store_name": "adzel vinegar",
+    "rating": 5,
+    "sold_count": 455,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 121,
+    "store_url": "https://www.tokopedia.com/nutrifruit",
+    "image_url": "store_121.webp",
+    "store_name": "Nutrifruit",
+    "rating": 4.8,
+    "sold_count": 36000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 122,
+    "store_url": "https://www.tokopedia.com/morojoyo-grosir-turen",
+    "image_url": "store_122.webp",
+    "store_name": "Morojoyo Grosir Turen",
+    "rating": 5,
+    "sold_count": 1148,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 123,
+    "store_url": "https://www.tokopedia.com/nury-healthy",
+    "image_url": "store_123.webp",
+    "store_name": "Nury healthy",
+    "rating": 4.5,
+    "sold_count": 1212,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 124,
+    "store_url": "https://www.tokopedia.com/adzel-store-vinegar",
+    "image_url": "store_124.webp",
+    "store_name": "adzel store vinegar",
+    "rating": 4.8,
+    "sold_count": 3628,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 125,
+    "store_url": "https://www.tokopedia.com/nur-mufarichahtul-islamiyah",
+    "image_url": "store_125.webp",
+    "store_name": "Nur Mufarichahtul Islamiyah",
+    "rating": 4.5,
+    "sold_count": 144,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 126,
+    "store_url": "https://www.tokopedia.com/mystore27-533",
+    "image_url": "store_126.webp",
+    "store_name": "mystore27",
+    "rating": 4.8,
+    "sold_count": 867,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 127,
+    "store_url": "https://www.tokopedia.com/sweet-tenid",
+    "image_url": "store_127.webp",
+    "store_name": "SWEET TEN.id",
+    "rating": 4.7,
+    "sold_count": 24000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 128,
+    "store_url": "https://www.tokopedia.com/premium-store-08",
+    "image_url": "store_128.webp",
+    "store_name": "PREMIUM STORE 08",
+    "rating": 4.6,
+    "sold_count": 28000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 129,
+    "store_url": "https://www.tokopedia.com/madu-sb",
+    "image_url": "store_129.webp",
+    "store_name": "Madu SB",
+    "rating": 4.9,
+    "sold_count": 20000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 130,
+    "store_url": "https://www.tokopedia.com/snack-gudang-rasa-malang-pusat",
+    "image_url": "store_130.webp",
+    "store_name": "Snack Gudang Rasa Malang Pusat",
+    "rating": 5,
+    "sold_count": 13,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 131,
+    "store_url": "https://www.tokopedia.com/nutrifruit999",
+    "image_url": "store_131.webp",
+    "store_name": "Nutrifruit999",
+    "rating": 4.8,
+    "sold_count": 8185,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 132,
+    "store_url": "https://www.tokopedia.com/lemonify",
+    "image_url": "store_132.webp",
+    "store_name": "Lemonify Safa Nutriverse",
+    "rating": 4.9,
+    "sold_count": 376000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 133,
+    "store_url": "https://www.tokopedia.com/raw-honey-nutrifruit",
+    "image_url": "store_133.webp",
+    "store_name": "Raw honey Nutrifruit",
+    "rating": 4.8,
+    "sold_count": 440,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 134,
+    "store_url": "https://www.tokopedia.com/alkesmalang",
+    "image_url": "store_134.webp",
+    "store_name": "Perkasamedika",
+    "rating": 4.9,
+    "sold_count": 7692,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 135,
+    "store_url": "https://www.tokopedia.com/sari-lemon-da",
+    "image_url": "store_135.webp",
+    "store_name": "Sari Lemon DA",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 136,
+    "store_url": "https://www.tokopedia.com/faelya",
+    "image_url": "store_136.webp",
+    "store_name": "Fa Elya Store",
+    "rating": 4.9,
+    "sold_count": 300,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 137,
+    "store_url": "https://www.tokopedia.com/nutrifruit08",
+    "image_url": "store_137.webp",
+    "store_name": "Nutrifruit08",
+    "rating": 4.8,
+    "sold_count": 9030,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 138,
+    "store_url": "https://www.tokopedia.com/nita-putri-r",
+    "image_url": "store_138.webp",
+    "store_name": "Nita Putri R.",
+    "rating": 5,
+    "sold_count": 15,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 139,
+    "store_url": "https://www.tokopedia.com/makrumchips",
+    "image_url": "store_139.webp",
+    "store_name": "Makrumchips",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 140,
+    "store_url": "https://www.tokopedia.com/alami-sehati",
+    "image_url": "store_140.webp",
+    "store_name": "Alami Sehati",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 141,
+    "store_url": "https://www.tokopedia.com/klik-herba",
+    "image_url": "store_141.webp",
+    "store_name": "Klik Herba",
+    "rating": 4.8,
+    "sold_count": 31000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 142,
+    "store_url": "https://www.tokopedia.com/nutribestid",
+    "image_url": "store_142.webp",
+    "store_name": "Nutribest.id",
+    "rating": 4.9,
+    "sold_count": 5453,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 143,
+    "store_url": "https://www.tokopedia.com/nutrifruitsehat",
+    "image_url": "store_143.webp",
+    "store_name": "NutrifruitSehat",
+    "rating": 4.9,
+    "sold_count": 314,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 144,
+    "store_url": "https://www.tokopedia.com/jodofit-vinegar",
+    "image_url": "store_144.webp",
+    "store_name": "JODOFIT VINEGAR",
+    "rating": 5,
+    "sold_count": 79,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 145,
+    "store_url": "https://www.tokopedia.com/vivaapotekpulogebang",
+    "image_url": "store_145.webp",
+    "store_name": "VIVA APOTEK",
+    "rating": 4.9,
+    "sold_count": 1,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 146,
+    "store_url": "https://www.tokopedia.com/kang-nabil-homemade",
+    "image_url": "store_146.webp",
+    "store_name": "Kang Nabil Homemade",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 147,
+    "store_url": "https://www.tokopedia.com/nayylungroup",
+    "image_url": "store_147.webp",
+    "store_name": "NAYYLUN GROUP",
+    "rating": 5,
+    "sold_count": 71,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 148,
+    "store_url": "https://www.tokopedia.com/oeilll",
+    "image_url": "store_148.webp",
+    "store_name": "OeIlll",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 149,
+    "store_url": "https://www.tokopedia.com/safa-nutriverse",
+    "image_url": "store_149.webp",
+    "store_name": "Safa Nutriverse",
+    "rating": 5,
+    "sold_count": 101,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 150,
+    "store_url": "https://www.tokopedia.com/nutrifuitstoreherbal",
+    "image_url": "store_150.webp",
+    "store_name": "Nutrifuitstoreherbal",
+    "rating": 4.5,
+    "sold_count": 738,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 151,
+    "store_url": "https://www.tokopedia.com/mstrudel",
+    "image_url": "store_151.webp",
+    "store_name": "Malang Strudel",
+    "rating": 4.9,
+    "sold_count": 1600,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 152,
+    "store_url": "https://www.tokopedia.com/by-biteme",
+    "image_url": "store_152.webp",
+    "store_name": "by Bite.me",
+    "rating": 5,
+    "sold_count": 172,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 153,
+    "store_url": "https://www.tokopedia.com/iris-tipis",
+    "image_url": "store_153.webp",
+    "store_name": "IRIS TIPIS",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 154,
+    "store_url": "https://www.tokopedia.com/mamki-snack-malang",
+    "image_url": "store_154.webp",
+    "store_name": "Mamki Snack Malang",
+    "rating": 5,
+    "sold_count": 69,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 155,
+    "store_url": "https://www.tokopedia.com/sisiliastoreid",
+    "image_url": "store_155.webp",
+    "store_name": "Sisiliastore.id",
+    "rating": 4.9,
+    "sold_count": 1085,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 156,
+    "store_url": "https://www.tokopedia.com/keripik-buah-dan-sayur-krisna",
+    "image_url": "store_156.webp",
+    "store_name": "Keripik Buah Dan Sayur KRISNA",
+    "rating": 5,
+    "sold_count": 533,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 157,
+    "store_url": "https://www.tokopedia.com/ally-glory",
+    "image_url": "store_157.webp",
+    "store_name": "Ally glory",
+    "rating": 5,
+    "sold_count": 267,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 158,
+    "store_url": "https://www.tokopedia.com/ayuworo",
+    "image_url": "store_158.webp",
+    "store_name": "Ayuworo",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 159,
+    "store_url": "https://www.tokopedia.com/rojoawak99",
+    "image_url": "store_159.webp",
+    "store_name": "Rojoawak99",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 160,
+    "store_url": "https://www.tokopedia.com/aga-frozen",
+    "image_url": "store_160.webp",
+    "store_name": "AGA frozen",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 161,
+    "store_url": "https://www.tokopedia.com/krisna-x-store",
+    "image_url": "store_161.webp",
+    "store_name": "Krisna x Store",
+    "rating": 5,
+    "sold_count": 1247,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 162,
+    "store_url": "https://www.tokopedia.com/mentaribibit",
+    "image_url": "store_162.webp",
+    "store_name": "Mentari Bibit Alit Batu",
+    "rating": 4.7,
+    "sold_count": 1086,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 163,
+    "store_url": "https://www.tokopedia.com/oleh-olehnya-batu-malang",
+    "image_url": "store_163.webp",
+    "store_name": "OLEH-OLEHNYA BATU-MALANG",
+    "rating": 4.5,
+    "sold_count": 3000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 164,
+    "store_url": "https://www.tokopedia.com/xmartku",
+    "image_url": "store_164.webp",
+    "store_name": "Xmartku",
+    "rating": 4.8,
+    "sold_count": 4147,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 165,
+    "store_url": "https://www.tokopedia.com/snack-gudang-rasa-malang",
+    "image_url": "store_165.webp",
+    "store_name": "Snack Gudang Rasa Malang",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 166,
+    "store_url": "https://www.tokopedia.com/sayursegardananjayamlg",
+    "image_url": "store_166.webp",
+    "store_name": "Warung denJaya",
+    "rating": 4.8,
+    "sold_count": 92,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 167,
+    "store_url": "https://www.tokopedia.com/dechibosssnack",
+    "image_url": "store_167.webp",
+    "store_name": "DechibossSnack",
+    "rating": 5,
+    "sold_count": 49,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 168,
+    "store_url": "https://www.tokopedia.com/levinachips-116",
+    "image_url": "store_168.webp",
+    "store_name": "Levinachips",
+    "rating": 5,
+    "sold_count": 97,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 169,
+    "store_url": "https://www.tokopedia.com/finot-shop",
+    "image_url": "store_169.webp",
+    "store_name": "Finot Shop",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 170,
+    "store_url": "https://www.tokopedia.com/mbokjah",
+    "image_url": "store_170.webp",
+    "store_name": "MbokJah",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 171,
+    "store_url": "https://www.tokopedia.com/delish-chips",
+    "image_url": "store_171.webp",
+    "store_name": "Delis'h chips",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 172,
+    "store_url": "https://www.tokopedia.com/bintangjayakripikbuah",
+    "image_url": "store_172.webp",
+    "store_name": "bintangjayakripikbuah",
+    "rating": 5,
+    "sold_count": 45,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 173,
+    "store_url": "https://www.tokopedia.com/sumber-rejeki-malang",
+    "image_url": "store_173.webp",
+    "store_name": "Sumber Rejeki Malang",
+    "rating": 4.9,
+    "sold_count": 2159,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 174,
+    "store_url": "https://www.tokopedia.com/tokonyakikanaya",
+    "image_url": "store_174.webp",
+    "store_name": "Tokonyakikanaya",
+    "rating": 4.7,
+    "sold_count": 16000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 175,
+    "store_url": "https://www.tokopedia.com/kecturen",
+    "image_url": "store_175.webp",
+    "store_name": "aliza food and store",
+    "rating": 4.6,
+    "sold_count": 5546,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 176,
+    "store_url": "https://www.tokopedia.com/tzetzeid",
+    "image_url": "store_176.webp",
+    "store_name": "tzetze.id",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 177,
+    "store_url": "https://www.tokopedia.com/bualinda-chips",
+    "image_url": "store_177.webp",
+    "store_name": "BUALINDA CHIPS",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 178,
+    "store_url": "https://www.tokopedia.com/arise-837",
+    "image_url": "store_178.webp",
+    "store_name": "ARISE",
+    "rating": 5,
+    "sold_count": 11,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 179,
+    "store_url": "https://www.tokopedia.com/legi-chips",
+    "image_url": "store_179.webp",
+    "store_name": "Legi Chips",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 180,
+    "store_url": "https://www.tokopedia.com/camilanmalang",
+    "image_url": "store_180.webp",
+    "store_name": "CamilanMalang",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 181,
+    "store_url": "https://www.tokopedia.com/dunia-snack-malang",
+    "image_url": "store_181.webp",
+    "store_name": "Dunia Snack Malang",
+    "rating": 4.9,
+    "sold_count": 2902,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 182,
+    "store_url": "https://www.tokopedia.com/my-snack-hut",
+    "image_url": "store_182.webp",
+    "store_name": "MY Snack Hut",
+    "rating": 4.8,
+    "sold_count": 53000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 183,
+    "store_url": "https://www.tokopedia.com/mystoree1",
+    "image_url": "store_183.webp",
+    "store_name": "Mystoree1",
+    "rating": 5,
+    "sold_count": 336,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 184,
+    "store_url": "https://www.tokopedia.com/dhevie-os",
+    "image_url": "store_184.webp",
+    "store_name": "Dhevie O'S",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 185,
+    "store_url": "https://www.tokopedia.com/milly-rejeki",
+    "image_url": "store_185.webp",
+    "store_name": "Milly Rejeki",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 186,
+    "store_url": "https://www.tokopedia.com/mentri",
+    "image_url": "store_186.webp",
+    "store_name": "Mentri",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 187,
+    "store_url": "https://www.tokopedia.com/lancarjayascreenprinting",
+    "image_url": "store_187.webp",
+    "store_name": "lancar jaya sangkar",
+    "rating": 4.9,
+    "sold_count": 3440,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 188,
+    "store_url": "https://www.tokopedia.com/navicoo",
+    "image_url": "store_188.webp",
+    "store_name": "Navicoo",
+    "rating": 4.9,
+    "sold_count": 22000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 189,
+    "store_url": "https://www.tokopedia.com/nawak-chocolate",
+    "image_url": "store_189.webp",
+    "store_name": "Nawak Chocolate",
+    "rating": 5,
+    "sold_count": 24,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 190,
+    "store_url": "https://www.tokopedia.com/manna-salwa33",
+    "image_url": "store_190.webp",
+    "store_name": "manna salwa33",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 191,
+    "store_url": "https://www.tokopedia.com/griya-sekarindo-cattleya",
+    "image_url": "store_191.webp",
+    "store_name": "Griya Sekarindo Cattleya",
+    "rating": 4.8,
+    "sold_count": 1170,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 192,
+    "store_url": "https://www.tokopedia.com/inez-official",
+    "image_url": "store_192.webp",
+    "store_name": "Inez Cosmetics Shop",
+    "rating": 4.9,
+    "sold_count": 1,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 193,
+    "store_url": "https://www.tokopedia.com/estetikaja",
+    "image_url": "store_193.webp",
+    "store_name": "ESTETIKIN AJA",
+    "rating": 4.8,
+    "sold_count": 90000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 194,
+    "store_url": "https://www.tokopedia.com/markbark",
+    "image_url": "store_194.webp",
+    "store_name": "MarkBark",
+    "rating": 4.5,
+    "sold_count": 23000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 195,
+    "store_url": "https://www.tokopedia.com/griya-sekarindo-bulan",
+    "image_url": "store_195.webp",
+    "store_name": "Griya Sekarindo Bulan",
+    "rating": 2,
+    "sold_count": 699,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 196,
+    "store_url": "https://www.tokopedia.com/toko-bunga-malang",
+    "image_url": "store_196.webp",
+    "store_name": "Toko Bunga Malang",
+    "rating": 4.8,
+    "sold_count": 259000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 197,
+    "store_url": "https://www.tokopedia.com/ravenyafuture",
+    "image_url": "store_197.webp",
+    "store_name": "ravenyafuture",
+    "rating": 4.8,
+    "sold_count": 31000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 198,
+    "store_url": "https://www.tokopedia.com/bakul-onlain",
+    "image_url": "store_198.webp",
+    "store_name": "Bakul onlain",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 199,
+    "store_url": "https://www.tokopedia.com/bussine-dhcfss",
+    "image_url": "store_199.webp",
+    "store_name": "BUSSINE DHCFSS",
+    "rating": 4.6,
+    "sold_count": 238000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 200,
+    "store_url": "https://www.tokopedia.com/nick-media1",
+    "image_url": "store_200.webp",
+    "store_name": "NICK MEDIA",
+    "rating": 4.8,
+    "sold_count": 13000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 201,
+    "store_url": "https://www.tokopedia.com/helmdotmurah",
+    "image_url": "store_201.webp",
+    "store_name": "helmDOTmurah",
+    "rating": 4.6,
+    "sold_count": 50000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 202,
+    "store_url": "https://www.tokopedia.com/karangdurenorchid",
+    "image_url": "store_202.webp",
+    "store_name": "Rizkyy.Orchids",
+    "rating": 4.7,
+    "sold_count": 15000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 203,
+    "store_url": "https://www.tokopedia.com/riskanovitasari99",
+    "image_url": "store_203.webp",
+    "store_name": "riskanovitasari99",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 204,
+    "store_url": "https://www.tokopedia.com/lancarjayamotorturen-370",
+    "image_url": "store_204.webp",
+    "store_name": "Lancarjayamotor_turen",
+    "rating": 4.7,
+    "sold_count": 56000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 205,
+    "store_url": "https://www.tokopedia.com/yuki-carft-store",
+    "image_url": "store_205.webp",
+    "store_name": "Yuki Carft Store",
+    "rating": 4.9,
+    "sold_count": 39000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 206,
+    "store_url": "https://www.tokopedia.com/src-adel1",
+    "image_url": "store_206.webp",
+    "store_name": "src adel1",
+    "rating": 4.8,
+    "sold_count": 3979,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 207,
+    "store_url": "https://www.tokopedia.com/tokosrcadel2",
+    "image_url": "store_207.webp",
+    "store_name": "toko.src.adel2",
+    "rating": 4.8,
+    "sold_count": 5759,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 208,
+    "store_url": "https://www.tokopedia.com/superlaris-store",
+    "image_url": "store_208.webp",
+    "store_name": "Superlaris Store",
+    "rating": 4.9,
+    "sold_count": 35000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 209,
+    "store_url": "https://www.tokopedia.com/anekamarketofficial",
+    "image_url": "store_209.webp",
+    "store_name": "Aneka Market Official",
+    "rating": 4.6,
+    "sold_count": 4169,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 210,
+    "store_url": "https://www.tokopedia.com/renionlineshop12",
+    "image_url": "store_210.webp",
+    "store_name": "renionlineshop12",
+    "rating": 4.5,
+    "sold_count": 18,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 211,
+    "store_url": "https://www.tokopedia.com/rh-aksesoris-helm",
+    "image_url": "store_211.webp",
+    "store_name": "Rh aksesoris helm",
+    "rating": 4.8,
+    "sold_count": 4977,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 212,
+    "store_url": "https://www.tokopedia.com/lancarcandy1",
+    "image_url": "store_212.webp",
+    "store_name": "Lancarcandy1",
+    "rating": 5,
+    "sold_count": 662,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 213,
+    "store_url": "https://www.tokopedia.com/kinarumfuture",
+    "image_url": "store_213.webp",
+    "store_name": "kinarumfuture",
+    "rating": 4.8,
+    "sold_count": 334000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 214,
+    "store_url": "https://www.tokopedia.com/tanimajujaya",
+    "image_url": "store_214.webp",
+    "store_name": "TaniMajuJaya",
+    "rating": 4.9,
+    "sold_count": 374000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 215,
+    "store_url": "https://www.tokopedia.com/grafistetik",
+    "image_url": "store_215.webp",
+    "store_name": "Grafistetik",
+    "rating": 4.9,
+    "sold_count": 4962,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 216,
+    "store_url": "https://www.tokopedia.com/feyzashop2",
+    "image_url": "store_216.webp",
+    "store_name": "kyuii",
+    "rating": 4.9,
+    "sold_count": 96000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 217,
+    "store_url": "https://www.tokopedia.com/dewamurs",
+    "image_url": "store_217.webp",
+    "store_name": "DewaMurs",
+    "rating": 4.8,
+    "sold_count": 384000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 218,
+    "store_url": "https://www.tokopedia.com/xaxa-shop",
+    "image_url": "store_218.webp",
+    "store_name": "XAXA-SHOP",
+    "rating": 4.6,
+    "sold_count": 175000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 219,
+    "store_url": "https://www.tokopedia.com/reven-alona-leather",
+    "image_url": "store_219.webp",
+    "store_name": "Reven Alona Leather_NEW",
+    "rating": 4.9,
+    "sold_count": 14000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 220,
+    "store_url": "https://www.tokopedia.com/calsick",
+    "image_url": "store_220.webp",
+    "store_name": "CALSICK",
+    "rating": 4.7,
+    "sold_count": 5144,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 221,
+    "store_url": "https://www.tokopedia.com/javabite",
+    "image_url": "store_221.webp",
+    "store_name": "Java Bite",
+    "rating": 4.9,
+    "sold_count": 3088,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 222,
+    "store_url": "https://www.tokopedia.com/msfrustick",
+    "image_url": "store_222.webp",
+    "store_name": "msf.rustick",
+    "rating": 4.7,
+    "sold_count": 6230,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 223,
+    "store_url": "https://www.tokopedia.com/nezorero-170",
+    "image_url": "store_223.webp",
+    "store_name": "NEZORERO",
+    "rating": 4.8,
+    "sold_count": 72000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 224,
+    "store_url": "https://www.tokopedia.com/revenalonaoriginal",
+    "image_url": "store_224.webp",
+    "store_name": "Leathersy",
+    "rating": 4.9,
+    "sold_count": 33000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 225,
+    "store_url": "https://www.tokopedia.com/luishopmalang",
+    "image_url": "store_225.webp",
+    "store_name": "Lui Shop Malang",
+    "rating": 5,
+    "sold_count": 75000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 226,
+    "store_url": "https://www.tokopedia.com/syamilah-hijab",
+    "image_url": "store_226.webp",
+    "store_name": "Syamilah Hijab",
+    "rating": 4.8,
+    "sold_count": 800000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 227,
+    "store_url": "https://www.tokopedia.com/jhon-sport21",
+    "image_url": "store_227.webp",
+    "store_name": "Jhon Sport21",
+    "rating": 4.8,
+    "sold_count": 7769,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 228,
+    "store_url": "https://www.tokopedia.com/sunjoyo",
+    "image_url": "store_228.webp",
+    "store_name": "Hertanto PremiumPatch",
+    "rating": 4.9,
+    "sold_count": 58000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 229,
+    "store_url": "https://www.tokopedia.com/buywithgeantary1",
+    "image_url": "store_229.webp",
+    "store_name": "Buywith.geantary1",
+    "rating": 4.9,
+    "sold_count": 800,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 230,
+    "store_url": "https://www.tokopedia.com/maul-online-shop",
+    "image_url": "store_230.webp",
+    "store_name": "MauL Online Shop",
+    "rating": 4.9,
+    "sold_count": 5954,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 231,
+    "store_url": "https://www.tokopedia.com/istana-lilin-shop",
+    "image_url": "store_231.webp",
+    "store_name": "Istana Lilin shop",
+    "rating": 4.7,
+    "sold_count": 29000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 232,
+    "store_url": "https://www.tokopedia.com/brandproject",
+    "image_url": "store_232.webp",
+    "store_name": "Reven Project Store",
+    "rating": 5,
+    "sold_count": 11000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 233,
+    "store_url": "https://www.tokopedia.com/agrotawon",
+    "image_url": "store_233.webp",
+    "store_name": "PETIK MADU",
+    "rating": 4.9,
+    "sold_count": 15000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 234,
+    "store_url": "https://www.tokopedia.com/madu-quba-official",
+    "image_url": "store_234.webp",
+    "store_name": "Madu Quba Official",
+    "rating": 5,
+    "sold_count": 188000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 235,
+    "store_url": "https://www.tokopedia.com/tawon-rimba-raya",
+    "image_url": "store_235.webp",
+    "store_name": "Tawon Rimba Raya",
+    "rating": 4.9,
+    "sold_count": 4181,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 236,
+    "store_url": "https://www.tokopedia.com/tawonrimbaraya-1",
+    "image_url": "store_236.webp",
+    "store_name": "TAWON RIMBA RAYA fresh honey",
+    "rating": 4.9,
+    "sold_count": 3180,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 237,
+    "store_url": "https://www.tokopedia.com/peternakan-tawon-rimba-raya",
+    "image_url": "store_237.webp",
+    "store_name": "peternakan tawon rimba raya",
+    "rating": 4.9,
+    "sold_count": 425,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 238,
+    "store_url": "https://www.tokopedia.com/madu-asli-hutan-sumatera",
+    "image_url": "store_238.webp",
+    "store_name": "Madu Asli Hutan Sumatera",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 239,
+    "store_url": "https://www.tokopedia.com/madu-era-784",
+    "image_url": "store_239.webp",
+    "store_name": "MADU ERA",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 240,
+    "store_url": "https://www.tokopedia.com/kembangjoyoid",
+    "image_url": "store_240.webp",
+    "store_name": "madukembangjoyoid",
+    "rating": 4.9,
+    "sold_count": 15000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 241,
+    "store_url": "https://www.tokopedia.com/honey-house77",
+    "image_url": "store_241.webp",
+    "store_name": "honey house77",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 242,
+    "store_url": "https://www.tokopedia.com/gus-idris-al-marbawy",
+    "image_url": "store_242.webp",
+    "store_name": "GUS IDRIS AL-MARBAWY",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 243,
+    "store_url": "https://www.tokopedia.com/madu-murni-17",
+    "image_url": "store_243.webp",
+    "store_name": "MADU MURNI 17",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 244,
+    "store_url": "https://www.tokopedia.com/talas-global-corp",
+    "image_url": "store_244.webp",
+    "store_name": "Talas Global Corp",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 245,
+    "store_url": "https://www.tokopedia.com/madu-murni-sb",
+    "image_url": "store_245.webp",
+    "store_name": "Madu murni SB",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 246,
+    "store_url": "https://www.tokopedia.com/griya-madu",
+    "image_url": "store_246.webp",
+    "store_name": "Griya madu",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 247,
+    "store_url": "https://www.tokopedia.com/toko-abadi-grosir-malang",
+    "image_url": "store_247.webp",
+    "store_name": "Toko Abadi Grosir Malang",
+    "rating": 2,
+    "sold_count": 3239,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 248,
+    "store_url": "https://www.tokopedia.com/madu-wage",
+    "image_url": "store_248.webp",
+    "store_name": "Madu Wage",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 249,
+    "store_url": "https://www.tokopedia.com/namira-birth-care",
+    "image_url": "store_249.webp",
+    "store_name": "Namira Birth Care",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 250,
+    "store_url": "https://www.tokopedia.com/madu-sb-manun",
+    "image_url": "store_250.webp",
+    "store_name": "Madu SB MANUN",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 251,
+    "store_url": "https://www.tokopedia.com/mystore1-960",
+    "image_url": "store_251.webp",
+    "store_name": "mystore1",
+    "rating": 4.9,
+    "sold_count": 9312,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 252,
+    "store_url": "https://www.tokopedia.com/herbalberkahsalamah",
+    "image_url": "store_252.webp",
+    "store_name": "Herbalberkahsalamah",
+    "rating": 5,
+    "sold_count": 240,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 253,
+    "store_url": "https://www.tokopedia.com/toko-shaka-malang",
+    "image_url": "store_253.webp",
+    "store_name": "Toko Shaka Malang",
+    "rating": 4.5,
+    "sold_count": 105,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 254,
+    "store_url": "https://www.tokopedia.com/jujur-mart",
+    "image_url": "store_254.webp",
+    "store_name": "Jujur Mart",
+    "rating": 5,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 255,
+    "store_url": "https://www.tokopedia.com/apotek-kharisma-krebet-malang",
+    "image_url": "store_255.webp",
+    "store_name": "Apotek Kharisma Krebet Malang",
+    "rating": 5,
+    "sold_count": 103,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 256,
+    "store_url": "https://www.tokopedia.com/rumah-madu-purwosari",
+    "image_url": "store_256.webp",
+    "store_name": "Rumah Madu Purwosari",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 257,
+    "store_url": "https://www.tokopedia.com/homaku",
+    "image_url": "store_257.webp",
+    "store_name": "homaku",
+    "rating": 5,
+    "sold_count": 83,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 258,
+    "store_url": "https://www.tokopedia.com/nutrifruit-honey",
+    "image_url": "store_258.webp",
+    "store_name": "NUTRIFRUIT HONEY",
+    "rating": 5,
+    "sold_count": 709,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 259,
+    "store_url": "https://www.tokopedia.com/naturevibes",
+    "image_url": "store_259.webp",
+    "store_name": "NATUREVIBES",
+    "rating": 4.9,
+    "sold_count": 812,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 260,
+    "store_url": "https://www.tokopedia.com/pusat-maduu",
+    "image_url": "store_260.webp",
+    "store_name": "pusat maduu",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 261,
+    "store_url": "https://www.tokopedia.com/niezchanny",
+    "image_url": "store_261.webp",
+    "store_name": "Annisa Dzulqoidah",
+    "rating": 5,
+    "sold_count": 695,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 262,
+    "store_url": "https://www.tokopedia.com/lapakideologis",
+    "image_url": "store_262.webp",
+    "store_name": "Lapak Ideologis",
+    "rating": 4.7,
+    "sold_count": 1088,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 263,
+    "store_url": "https://www.tokopedia.com/blitarkarya99",
+    "image_url": "store_263.webp",
+    "store_name": "BlitarKarya",
+    "rating": 4.9,
+    "sold_count": 21000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 264,
+    "store_url": "https://www.tokopedia.com/archive-arstore83-1-16",
+    "image_url": "store_264.webp",
+    "store_name": "ARstore83",
+    "rating": 5,
+    "sold_count": 195,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 265,
+    "store_url": "https://www.tokopedia.com/archive-sembaranglancar-1687911740",
+    "image_url": "store_265.webp",
+    "store_name": "Antasena Craft",
+    "rating": 4.9,
+    "sold_count": 177,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 266,
+    "store_url": "https://www.tokopedia.com/omahbantengan-dampit",
+    "image_url": "store_266.webp",
+    "store_name": "@OmahBantengan Dampit",
+    "rating": 5,
+    "sold_count": 33,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 267,
+    "store_url": "https://www.tokopedia.com/askaputra2",
+    "image_url": "store_267.webp",
+    "store_name": "askaputra2",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 268,
+    "store_url": "https://www.tokopedia.com/turonggosatriojoyokusumo",
+    "image_url": "store_268.webp",
+    "store_name": "turonggosatriojoyokusumo",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 269,
+    "store_url": "https://www.tokopedia.com/fadly055",
+    "image_url": "store_269.webp",
+    "store_name": "fadly055",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 270,
+    "store_url": "https://www.tokopedia.com/mahkota-acc-94",
+    "image_url": "store_270.webp",
+    "store_name": "Mahkota Acc",
+    "rating": 4.5,
+    "sold_count": 1407,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 271,
+    "store_url": "https://www.tokopedia.com/sempoyong",
+    "image_url": "store_271.webp",
+    "store_name": "Sempoyong",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 272,
+    "store_url": "https://www.tokopedia.com/tukang-totok",
+    "image_url": "store_272.webp",
+    "store_name": "Tukang totok",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 273,
+    "store_url": "https://www.tokopedia.com/sudar-banteng-online-shop",
+    "image_url": "store_273.webp",
+    "store_name": "sudar banteng online shop",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 274,
+    "store_url": "https://www.tokopedia.com/ngebetbe",
+    "image_url": "store_274.webp",
+    "store_name": "Tokopedia Ngebet Belanja",
+    "rating": 4.7,
+    "sold_count": 613,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 275,
+    "store_url": "https://www.tokopedia.com/yasmintoysofficial",
+    "image_url": "store_275.webp",
+    "store_name": "yasmintoys",
+    "rating": 4.7,
+    "sold_count": 115000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 276,
+    "store_url": "https://www.tokopedia.com/kingjou",
+    "image_url": "store_276.webp",
+    "store_name": "KINGJOUR",
+    "rating": 4.5,
+    "sold_count": 440,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 277,
+    "store_url": "https://www.tokopedia.com/deviska3",
+    "image_url": "store_277.webp",
+    "store_name": "Deviska35",
+    "rating": 4.7,
+    "sold_count": 726,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 278,
+    "store_url": "https://www.tokopedia.com/wardinah2",
+    "image_url": "store_278.webp",
+    "store_name": "WARDINAH2",
+    "rating": 4.6,
+    "sold_count": 673,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 279,
+    "store_url": "https://www.tokopedia.com/arloji-fashion-store",
+    "image_url": "store_279.webp",
+    "store_name": "Arloji Fashion Store",
+    "rating": 4.5,
+    "sold_count": 559,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 280,
+    "store_url": "https://www.tokopedia.com/rifastore8",
+    "image_url": "store_280.webp",
+    "store_name": "Rifaa Storee",
+    "rating": 4.8,
+    "sold_count": 394,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 281,
+    "store_url": "https://www.tokopedia.com/dittha-505",
+    "image_url": "store_281.webp",
+    "store_name": "dittha",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 282,
+    "store_url": "https://www.tokopedia.com/griya-batik-sengguruh",
+    "image_url": "store_282.webp",
+    "store_name": "Griya Batik Sengguruh",
+    "rating": 4.3,
+    "sold_count": 112,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 283,
+    "store_url": "https://www.tokopedia.com/batik-mojo",
+    "image_url": "store_283.webp",
+    "store_name": "Batik Mojo",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 284,
+    "store_url": "https://www.tokopedia.com/arillastore",
+    "image_url": "store_284.webp",
+    "store_name": "Arilla Global Store",
+    "rating": 4.7,
+    "sold_count": 3107,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 285,
+    "store_url": "https://www.tokopedia.com/nazril-adventure",
+    "image_url": "store_285.webp",
+    "store_name": "Nazril Adventure",
+    "rating": 4.6,
+    "sold_count": 3272,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 286,
+    "store_url": "https://www.tokopedia.com/archive-perrs-1744505235",
+    "image_url": "store_286.webp",
+    "store_name": "wiranataaa store",
+    "rating": 5,
+    "sold_count": 33,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 287,
+    "store_url": "https://www.tokopedia.com/tani-mayur24",
+    "image_url": "store_287.webp",
+    "store_name": "Tani mayur24",
+    "rating": 4.7,
+    "sold_count": 2200,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 288,
+    "store_url": "https://www.tokopedia.com/galeri-craft-malang",
+    "image_url": "store_288.webp",
+    "store_name": "Galeri Craft Malang",
+    "rating": 4.4,
+    "sold_count": 920,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 289,
+    "store_url": "https://www.tokopedia.com/zpi-pecut-malangan",
+    "image_url": "store_289.webp",
+    "store_name": "ZPi Pecut Malangan",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 290,
+    "store_url": "https://www.tokopedia.com/fendyshopmalang",
+    "image_url": "store_290.webp",
+    "store_name": "fendyshop malang",
+    "rating": 5,
+    "sold_count": 189,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 291,
+    "store_url": "https://www.tokopedia.com/ilwa-aksesoris",
+    "image_url": "store_291.webp",
+    "store_name": "ILWA Aksesoris",
+    "rating": 5,
+    "sold_count": 408,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 292,
+    "store_url": "https://www.tokopedia.com/ojolali-store-malang",
+    "image_url": "store_292.webp",
+    "store_name": "Ojolali Store Malang",
+    "rating": 4.9,
+    "sold_count": 34000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 293,
+    "store_url": "https://www.tokopedia.com/saqamura",
+    "image_url": "store_293.webp",
+    "store_name": "SAQAMURA",
+    "rating": 4.9,
+    "sold_count": 649,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 294,
+    "store_url": "https://www.tokopedia.com/yj-souvenir",
+    "image_url": "store_294.webp",
+    "store_name": "Yj souvenir",
+    "rating": 5,
+    "sold_count": 159,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 295,
+    "store_url": "https://www.tokopedia.com/apollo-xy",
+    "image_url": "store_295.webp",
+    "store_name": "Apollo-Xy",
+    "rating": 4.8,
+    "sold_count": 5938,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 296,
+    "store_url": "https://www.tokopedia.com/southern-lion",
+    "image_url": "store_296.webp",
+    "store_name": "SOUTHERN LION",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 297,
+    "store_url": "https://www.tokopedia.com/bolone-bos-q",
+    "image_url": "store_297.webp",
+    "store_name": "Bolone bos q",
+    "rating": 5,
+    "sold_count": 110,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 298,
+    "store_url": "https://www.tokopedia.com/kencanawungu77-869",
+    "image_url": "store_298.webp",
+    "store_name": "KENCANAWUNGU77",
+    "rating": 4.7,
+    "sold_count": 21,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 299,
+    "store_url": "https://www.tokopedia.com/giant-flower-malang",
+    "image_url": "store_299.webp",
+    "store_name": "Giant Flower Malang",
+    "rating": 5,
+    "sold_count": 178,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 300,
+    "store_url": "https://www.tokopedia.com/cetak-banner-malang",
+    "image_url": "store_300.webp",
+    "store_name": "Cetak Banner Malang",
+    "rating": 4.8,
+    "sold_count": 2728,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 301,
+    "store_url": "https://www.tokopedia.com/sadhanafloristmlg",
+    "image_url": "store_301.webp",
+    "store_name": "Sadhana Florist Malang",
+    "rating": 5,
+    "sold_count": 15,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 302,
+    "store_url": "https://www.tokopedia.com/furnituremalang",
+    "image_url": "store_302.webp",
+    "store_name": "FurnitureMalang",
+    "rating": 4.8,
+    "sold_count": 24000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 303,
+    "store_url": "https://www.tokopedia.com/omah-ayu-kepanjen-malang",
+    "image_url": "store_303.webp",
+    "store_name": "OMAH AYU KEPANJEN MALANG",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 304,
+    "store_url": "https://www.tokopedia.com/bjmgudangpertanian",
+    "image_url": "store_304.webp",
+    "store_name": "BERKAH TANI MALANG",
+    "rating": 4.9,
+    "sold_count": 5730,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 305,
+    "store_url": "https://www.tokopedia.com/ozan-orchid",
+    "image_url": "store_305.webp",
+    "store_name": "ozan orchid",
+    "rating": 4.9,
+    "sold_count": 10000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 306,
+    "store_url": "https://www.tokopedia.com/elisha-tekstil",
+    "image_url": "store_306.webp",
+    "store_name": "Elisha Tekstil",
+    "rating": 5,
+    "sold_count": 527,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 307,
+    "store_url": "https://www.tokopedia.com/mapedia",
+    "image_url": "store_307.webp",
+    "store_name": "mapedia",
+    "rating": 4.8,
+    "sold_count": 50000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 308,
+    "store_url": "https://www.tokopedia.com/nano-stor87",
+    "image_url": "store_308.webp",
+    "store_name": "nano stor87",
+    "rating": 4.9,
+    "sold_count": 5487,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 309,
+    "store_url": "https://www.tokopedia.com/omahedekorasi",
+    "image_url": "store_309.webp",
+    "store_name": "OMAHE.dekorasi",
+    "rating": 4.5,
+    "sold_count": 1115,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 310,
+    "store_url": "https://www.tokopedia.com/dunia-malang03",
+    "image_url": "store_310.webp",
+    "store_name": "DUNIA MALANG03",
+    "rating": 5,
+    "sold_count": 1250,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 311,
+    "store_url": "https://www.tokopedia.com/rahayutokomalang",
+    "image_url": "store_311.webp",
+    "store_name": "RahayuTokoMalang",
+    "rating": 4.8,
+    "sold_count": 5135,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 312,
+    "store_url": "https://www.tokopedia.com/audio-rakitan-malang",
+    "image_url": "store_312.webp",
+    "store_name": "audio rakitan malang",
+    "rating": 4.9,
+    "sold_count": 7780,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 313,
+    "store_url": "https://www.tokopedia.com/cahaya-las-malang-2",
+    "image_url": "store_313.webp",
+    "store_name": "Cahaya Las Malang 2",
+    "rating": 5,
+    "sold_count": 1390,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 314,
+    "store_url": "https://www.tokopedia.com/cakrawalamesin",
+    "image_url": "store_314.webp",
+    "store_name": "Cakrawala Mesin Multindo",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 315,
+    "store_url": "https://www.tokopedia.com/sangkar-burung-murah",
+    "image_url": "store_315.webp",
+    "store_name": "SANGKAR BURUNG MURAH",
+    "rating": 4.7,
+    "sold_count": 103000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 316,
+    "store_url": "https://www.tokopedia.com/lyas-faqih",
+    "image_url": "store_316.webp",
+    "store_name": "lyas faqih",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 317,
+    "store_url": "https://www.tokopedia.com/kanti-batik",
+    "image_url": "store_317.webp",
+    "store_name": "Kanti Batik",
+    "rating": 2.5,
+    "sold_count": 107,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 318,
+    "store_url": "https://www.tokopedia.com/ggcolection-238",
+    "image_url": "store_318.webp",
+    "store_name": "GGcolection",
+    "rating": 4.8,
+    "sold_count": 134000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 319,
+    "store_url": "https://www.tokopedia.com/binar-berlian",
+    "image_url": "store_319.webp",
+    "store_name": "BINAR BERLIAN",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 320,
+    "store_url": "https://www.tokopedia.com/aiiriforclothing-110",
+    "image_url": "store_320.webp",
+    "store_name": "AIIRIFORCLOTHING",
+    "rating": 4.8,
+    "sold_count": 7165,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 321,
+    "store_url": "https://www.tokopedia.com/afia-textile",
+    "image_url": "store_321.webp",
+    "store_name": "AFIA TEXTILE",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 322,
+    "store_url": "https://www.tokopedia.com/batik-tawangagung",
+    "image_url": "store_322.webp",
+    "store_name": "Batik Tawangagung",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 323,
+    "store_url": "https://www.tokopedia.com/tokarse",
+    "image_url": "store_323.webp",
+    "store_name": "Tokarse",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 324,
+    "store_url": "https://www.tokopedia.com/hadart-familly",
+    "image_url": "store_324.webp",
+    "store_name": "hadart familly",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 325,
+    "store_url": "https://www.tokopedia.com/globalcollectionid",
+    "image_url": "store_325.webp",
+    "store_name": "Global Collection Malang",
+    "rating": 5,
+    "sold_count": 616,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 326,
+    "store_url": "https://www.tokopedia.com/goes-on-apparel",
+    "image_url": "store_326.webp",
+    "store_name": "Goes On Apparel",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 327,
+    "store_url": "https://www.tokopedia.com/batik-dewandaru-kawi",
+    "image_url": "store_327.webp",
+    "store_name": "Batik Dewandaru Kawi",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 328,
+    "store_url": "https://www.tokopedia.com/wahana-fashion-malang",
+    "image_url": "store_328.webp",
+    "store_name": "wahana fashion malang",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 329,
+    "store_url": "https://www.tokopedia.com/lagross-textile",
+    "image_url": "store_329.webp",
+    "store_name": "LaGross Textile",
+    "rating": 4.9,
+    "sold_count": 4063,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 330,
+    "store_url": "https://www.tokopedia.com/galericendana",
+    "image_url": "store_330.webp",
+    "store_name": "Galericendana",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 331,
+    "store_url": "https://www.tokopedia.com/nawastra",
+    "image_url": "store_331.webp",
+    "store_name": "Nawastra",
+    "rating": 4.8,
+    "sold_count": 395,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 332,
+    "store_url": "https://www.tokopedia.com/rafatra-grosir-malang",
+    "image_url": "store_332.webp",
+    "store_name": "RAFATRA GROSIR MALANG",
+    "rating": 4.2,
+    "sold_count": 2863,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 333,
+    "store_url": "https://www.tokopedia.com/bluder-kapas-malang",
+    "image_url": "store_333.webp",
+    "store_name": "BLUDER KAPAS MALANG",
+    "rating": 4.9,
+    "sold_count": 352,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 334,
+    "store_url": "https://www.tokopedia.com/tumbas-gawan",
+    "image_url": "store_334.webp",
+    "store_name": "Tumbas Gawan",
+    "rating": 3.9,
+    "sold_count": 149,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 335,
+    "store_url": "https://www.tokopedia.com/malang-brather",
+    "image_url": "store_335.webp",
+    "store_name": "Malang BRATHER",
+    "rating": 4.8,
+    "sold_count": 137000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 336,
+    "store_url": "https://www.tokopedia.com/merah-putih-9-store",
+    "image_url": "store_336.webp",
+    "store_name": "Merah Putih 9 Store",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 337,
+    "store_url": "https://www.tokopedia.com/dupa-lanus-bali",
+    "image_url": "store_337.webp",
+    "store_name": "Dupa Lanus Bali",
+    "rating": 4.9,
+    "sold_count": 7210,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 338,
+    "store_url": "https://www.tokopedia.com/989898",
+    "image_url": "store_338.webp",
+    "store_name": "hokkicareshop",
+    "rating": 5,
+    "sold_count": 191,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 339,
+    "store_url": "https://www.tokopedia.com/aisamasrcraftart",
+    "image_url": "store_339.webp",
+    "store_name": "Aisamasr Craft Art",
+    "rating": 4.9,
+    "sold_count": 9596,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 340,
+    "store_url": "https://www.tokopedia.com/hampersmalang",
+    "image_url": "store_340.webp",
+    "store_name": "MOREEYA.ID",
+    "rating": 4.7,
+    "sold_count": 1780,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 341,
+    "store_url": "https://www.tokopedia.com/souvenirultahe",
+    "image_url": "store_341.webp",
+    "store_name": "Goodiebag Murah GBU",
+    "rating": 4.9,
+    "sold_count": 2288,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 342,
+    "store_url": "https://www.tokopedia.com/kingkong-grosir",
+    "image_url": "store_342.webp",
+    "store_name": "KINGKONG GROSIR",
+    "rating": 4.8,
+    "sold_count": 5856,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 343,
+    "store_url": "https://www.tokopedia.com/nasirsulhanmawartrans",
+    "image_url": "store_343.webp",
+    "store_name": "Nasir.sulhan.mawartrans",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 344,
+    "store_url": "https://www.tokopedia.com/rara-renid",
+    "image_url": "store_344.webp",
+    "store_name": "Rara ren.id",
+    "rating": 5,
+    "sold_count": 9462,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 345,
+    "store_url": "https://www.tokopedia.com/rumahdekorasinusa",
+    "image_url": "store_345.webp",
+    "store_name": "Rumah Dekorasi Nusa",
+    "rating": 4.9,
+    "sold_count": 5315,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 346,
+    "store_url": "https://www.tokopedia.com/zhashop22",
+    "image_url": "store_346.webp",
+    "store_name": "Zhashop22",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 347,
+    "store_url": "https://www.tokopedia.com/adzzcollection",
+    "image_url": "store_347.webp",
+    "store_name": "adzz.collection",
+    "rating": 4.7,
+    "sold_count": 11000,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 348,
+    "store_url": "https://www.tokopedia.com/galery-hu",
+    "image_url": "store_348.webp",
+    "store_name": "Galery H&U",
+    "rating": 5,
+    "sold_count": 3947,
+    "marketplace": "Tokopedia"
+  },
+  {
+    "id": 349,
+    "store_url": "https://www.tokopedia.com/anisaoffi",
+    "image_url": "store_349.webp",
+    "store_name": "Anisaoffi",
+    "rating": 0,
+    "sold_count": 0,
+    "marketplace": "Tokopedia"
+  }
+]

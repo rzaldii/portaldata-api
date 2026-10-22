@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model UmkmStore {
+  id         Int      @id @default(autoincrement())
+  storeUrl   String   @unique @map("store_url") @db.VarChar(500)
+  imageUrl   String?  @map("image_url") @db.Text
+  storeName  String   @map("store_name") @db.VarChar(255)
+  rating     Decimal? @default(0.0) @db.Decimal(4, 2)
+  soldCount  BigInt?  @default(0) @map("sold_count")
+  marketplace String?  @default("Tokopedia") @db.VarChar(50)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@index([storeName], map: "idx_umkm_stores_name")
+  @@index([rating], map: "idx_umkm_stores_rating")
+  @@map("umkm_stores")
+}
+
+model Publication {
+  id        Int      @id @default(autoincrement())
+  fileName  String   @map("file_name") @db.VarChar(500)
+  fileUrl   String   @unique @map("file_url") @db.VarChar(1000)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@index([fileName], map: "idx_publications_name")
+  @@map("publications")
+}
+
+model UmkmProduct {
+  id          Int      @id @default(autoincrement())
+  productUrl  String   @unique @map("product_url") @db.VarChar(500)
+  imageUrl    String?  @map("image_url") @db.Text
+  productName String   @map("product_name") @db.VarChar(500)
+  price       BigInt?  @default(0)
+  rating      Decimal? @default(0.0) @db.Decimal(4, 2)
+  soldCount   BigInt?  @default(0) @map("sold_count")
+  location    String?  @db.VarChar(255)
+  storeName   String?  @map("store_name") @db.VarChar(255)
+  marketplace String?  @default("Tokopedia") @db.VarChar(50)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@index([productName], map: "idx_umkm_products_name")
+  @@index([storeName], map: "idx_umkm_products_store")
+  @@index([price], map: "idx_umkm_products_price")
+  @@index([rating], map: "idx_umkm_products_rating")
+  @@map("umkm_products")
+}

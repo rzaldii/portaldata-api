@@ -2,7 +2,7 @@ import kamasutaClient from '../kamasuta/kamasuta.client';
 import { cache, CacheTTL } from '../../config/cache';
 import { createNotFoundError } from '../../utils/response';
 import { getDatasetBySlug } from '../dataset/dataset.service';
-import { NOT_AVAILABLE, type MetadataResponse } from './metadata.types';
+import { NOT_AVAILABLE, type MetadataResponse, type MetadataParameter } from './metadata.types';
 
 export async function getMetadataBySlug(slug: string): Promise<MetadataResponse> {
   const cacheKey = `metadata:${slug}`;
@@ -23,9 +23,9 @@ export async function getMetadataBySlug(slug: string): Promise<MetadataResponse>
    Ambil detail asli Kamasuta
   */
 
-  const detailResponse = await kamasutaClient.get<any>(`/judul/${dataset.id}`);
+  const detailResponse = await kamasutaClient.get<Record<string, unknown>>(`/judul/${dataset.id}`);
 
-  const raw = detailResponse.data.data;
+  const raw = detailResponse.data.data as Record<string, unknown>;
 
   if (!raw) {
     throw createNotFoundError('Dataset metadata');
@@ -35,47 +35,50 @@ export async function getMetadataBySlug(slug: string): Promise<MetadataResponse>
     Parameter
   */
 
-  let parameter: any[] = [];
+  let parameter: MetadataParameter[] = [];
 
   if (raw.parameter_id) {
     try {
-      const parameterResponse = await kamasutaClient.get<any>(`/parameter/${raw.parameter_id}`);
+      const parameterResponse = await kamasutaClient.get<Record<string, unknown>>(`/parameter/${raw.parameter_id}`);
 
-      parameter = parameterResponse.data.data ?? [];
-    } catch (error) {
+      parameter = ((parameterResponse.data.data as unknown[]) ?? []).map((item) => ({
+        nama: String((item as Record<string, unknown>).nama ?? ''),
+      }));
+    } catch {
       console.log('Parameter tidak tersedia');
     }
   }
 
   const metadata: MetadataResponse = {
     dataset: {
-      id: raw.data_id,
+      id: Number(raw.data_id ?? 0),
 
-      judul: raw.judul,
+      judul: String(raw.judul ?? ''),
 
-      tahun: raw.tahun,
+      tahun: (raw.tahun as string | number) ?? 0,
 
       opd: raw.opd_id ? `OPD ID ${raw.opd_id}` : NOT_AVAILABLE,
 
-      sumberData: raw.sumber_data ?? NOT_AVAILABLE,
+      sumberData: String(raw.sumber_data ?? NOT_AVAILABLE),
 
       deskripsi: NOT_AVAILABLE,
     },
 
-    indikator: (raw.kolom ?? []).map((item: any) => ({
-      id: item.id,
-
-      nama: item.nama,
-
-      satuan: item.tipe,
-    })),
+    indikator: ((raw.kolom as unknown[]) ?? []).map((item) => {
+      const col = item as Record<string, unknown>;
+      return {
+        id: Number(col.id ?? 0),
+        nama: String(col.nama ?? ''),
+        satuan: String(col.tipe ?? ''),
+      };
+    }),
 
     parameter,
 
     sumberData: [
       {
-        id: raw.sumber_data,
-        nama: raw.sumber_data,
+        id: (raw.sumber_data as string | number) ?? NOT_AVAILABLE,
+        nama: String(raw.sumber_data ?? NOT_AVAILABLE),
       },
     ],
   };

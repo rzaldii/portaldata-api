@@ -12,6 +12,7 @@ import { swaggerSpec } from './docs/swagger';
 
 import datasetRoutes from './modules/dataset/dataset.routes';
 import dashboardRoutes from './modules/dashboard/dashboard.routes';
+import publicationRoutes from './modules/publication/publication.routes';
 
 const app = express();
 
@@ -86,6 +87,29 @@ app.get('/', (_req, res) => {
   });
 });
 
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     summary: Health check
+ *     tags: [Health]
+ *     responses:
+ *       200:
+ *         description: Service status ok
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: ok
+ *                 timestamp:
+ *                   type: string
+ *                 environment:
+ *                   type: string
+ */
+
 app.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
@@ -94,6 +118,7 @@ app.get('/health', (_req, res) => {
   });
 });
 
+app.use('/api/v1/publications', publicationRoutes);
 app.use('/api/v1/datasets', datasetRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 

@@ -1,6 +1,7 @@
-import { getDbPool } from '../../../config/database';
+import { prisma } from '../../../lib/prisma';
 import { getImageUrl } from '../../../utils/image';
 import type { UmkmProduct, UmkmStore, UmkmProductQuery, UmkmStoreQuery } from './umkm.types';
+import { Prisma } from '@prisma/client';
 
 interface PaginatedResponse<T> {
   data: T[];
@@ -13,84 +14,74 @@ interface PaginatedResponse<T> {
 }
 
 /**
- * Get paginated list of UMKM products with filters
+ * Get paginated list of UMKM products with filters using Prisma
  */
 export async function getUmkmProducts(query: UmkmProductQuery): Promise<PaginatedResponse<UmkmProduct>> {
-  const pool = getDbPool();
-
   const page = Math.max(1, parseInt(query.page ?? '1', 10));
   const perPage = Math.min(100, Math.max(1, parseInt(query.perPage ?? '20', 10)));
   const sort = query.sort ?? 'rating_desc';
 
-  const conditions: string[] = [];
-  const values: unknown[] = [];
-  let paramIndex = 1;
+  const where: Prisma.UmkmProductWhereInput = {};
 
-  // Only show products with images
-  conditions.push(`image_url NOT LIKE '%https%' AND image_url NOT LIKE '%jpg%'`);
-
-  // Filter by marketplace
   if (query.marketplace && query.marketplace !== 'semua') {
-    conditions.push(`marketplace ILIKE $${paramIndex}`);
-    values.push(query.marketplace);
-    paramIndex++;
+    where.marketplace = {
+      equals: query.marketplace,
+      mode: 'insensitive',
+    };
   }
 
-  // Search by product name or store name
   if (query.search) {
-    const searchTerm = `%${query.search}%`;
-    conditions.push(`(product_name ILIKE $${paramIndex} OR store_name ILIKE $${paramIndex})`);
-    values.push(searchTerm);
-    paramIndex++;
+    where.OR = [
+      { productName: { contains: query.search, mode: 'insensitive' } },
+      { storeName: { contains: query.search, mode: 'insensitive' } },
+    ];
   }
 
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-
-  // Sorting
-  let orderBy = 'ORDER BY rating DESC, sold_count DESC';
+  let orderBy: Prisma.UmkmProductOrderByWithRelationInput[] = [{ rating: 'desc' }, { soldCount: 'desc' }];
   switch (sort) {
     case 'rating_asc':
-      orderBy = 'ORDER BY rating ASC, sold_count DESC';
+      orderBy = [{ rating: 'asc' }, { soldCount: 'desc' }];
       break;
     case 'rating_desc':
-      orderBy = 'ORDER BY rating DESC, sold_count DESC';
+      orderBy = [{ rating: 'desc' }, { soldCount: 'desc' }];
       break;
     case 'sold_asc':
-      orderBy = 'ORDER BY sold_count ASC, rating DESC';
+      orderBy = [{ soldCount: 'asc' }, { rating: 'desc' }];
       break;
     case 'sold_desc':
-      orderBy = 'ORDER BY sold_count DESC, rating DESC';
+      orderBy = [{ soldCount: 'desc' }, { rating: 'desc' }];
       break;
   }
 
-  // Count total
-  const countQuery = `SELECT COUNT(*) as total FROM umkm_products ${whereClause}`;
-  const countResult = await pool.query(countQuery, values);
-  const total = parseInt(countResult.rows[0].total, 10);
+  const [total, rawProducts] = await Promise.all([
+    prisma.umkmProduct.count({ where }),
+    prisma.umkmProduct.findMany({
+      where,
+      orderBy,
+      skip: (page - 1) * perPage,
+      take: perPage,
+    }),
+  ]);
 
-  // Get paginated data
-  const offset = (page - 1) * perPage;
-  const dataQuery = `
-    SELECT id, product_url, image_url, product_name, price, rating, sold_count, 
-           location, store_name, marketplace, created_at, updated_at
-    FROM umkm_products
-    ${whereClause}
-    ${orderBy}
-    LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
-  `;
-  
-  const dataResult = await pool.query<UmkmProduct>(dataQuery, [...values, perPage, offset]);
-
-  // Transform image_url to public URLs
-  const productsWithImages = dataResult.rows.map(product => ({
-    ...product,
-    image_url: getImageUrl(product.image_url),
+  const products: UmkmProduct[] = rawProducts.map((p) => ({
+    id: p.id,
+    product_url: p.productUrl,
+    image_url: getImageUrl(p.imageUrl),
+    product_name: p.productName,
+    price: Number(p.price ?? 0),
+    rating: p.rating ? Number(p.rating) : 0,
+    sold_count: Number(p.soldCount ?? 0),
+    location: p.location ?? null,
+    store_name: p.storeName ?? null,
+    marketplace: p.marketplace ?? 'Tokopedia',
+    created_at: p.createdAt,
+    updated_at: p.updatedAt,
   }));
 
   const totalPages = Math.ceil(total / perPage);
 
   return {
-    data: productsWithImages,
+    data: products,
     meta: {
       total,
       page,
@@ -101,81 +92,71 @@ export async function getUmkmProducts(query: UmkmProductQuery): Promise<Paginate
 }
 
 /**
- * Get paginated list of UMKM stores with filters
+ * Get paginated list of UMKM stores with filters using Prisma
  */
 export async function getUmkmStores(query: UmkmStoreQuery): Promise<PaginatedResponse<UmkmStore>> {
-  const pool = getDbPool();
-
   const page = Math.max(1, parseInt(query.page ?? '1', 10));
   const perPage = Math.min(100, Math.max(1, parseInt(query.perPage ?? '20', 10)));
   const sort = query.sort ?? 'rating_desc';
 
-  const conditions: string[] = [];
-  const values: unknown[] = [];
-  let paramIndex = 1;
+  const where: Prisma.UmkmStoreWhereInput = {};
 
-  // Filter by marketplace
   if (query.marketplace && query.marketplace !== 'semua') {
-    conditions.push(`marketplace ILIKE $${paramIndex}`);
-    values.push(query.marketplace);
-    paramIndex++;
+    where.marketplace = {
+      equals: query.marketplace,
+      mode: 'insensitive',
+    };
   }
 
-  // Search by store name
   if (query.search) {
-    const searchTerm = `%${query.search}%`;
-    conditions.push(`store_name ILIKE $${paramIndex}`);
-    values.push(searchTerm);
-    paramIndex++;
+    where.storeName = {
+      contains: query.search,
+      mode: 'insensitive',
+    };
   }
 
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-
-  // Sorting
-  let orderBy = 'ORDER BY rating DESC, sold_count DESC';
+  let orderBy: Prisma.UmkmStoreOrderByWithRelationInput[] = [{ rating: 'desc' }, { soldCount: 'desc' }];
   switch (sort) {
     case 'rating_asc':
-      orderBy = 'ORDER BY rating ASC, sold_count DESC';
+      orderBy = [{ rating: 'asc' }, { soldCount: 'desc' }];
       break;
     case 'rating_desc':
-      orderBy = 'ORDER BY rating DESC, sold_count DESC';
+      orderBy = [{ rating: 'desc' }, { soldCount: 'desc' }];
       break;
     case 'sold_asc':
-      orderBy = 'ORDER BY sold_count ASC, rating DESC';
+      orderBy = [{ soldCount: 'asc' }, { rating: 'desc' }];
       break;
     case 'sold_desc':
-      orderBy = 'ORDER BY sold_count DESC, rating DESC';
+      orderBy = [{ soldCount: 'desc' }, { rating: 'desc' }];
       break;
   }
 
-  // Count total
-  const countQuery = `SELECT COUNT(*) as total FROM umkm_stores ${whereClause}`;
-  const countResult = await pool.query(countQuery, values);
-  const total = parseInt(countResult.rows[0].total, 10);
+  const [total, rawStores] = await Promise.all([
+    prisma.umkmStore.count({ where }),
+    prisma.umkmStore.findMany({
+      where,
+      orderBy,
+      skip: (page - 1) * perPage,
+      take: perPage,
+    }),
+  ]);
 
-  // Get paginated data
-  const offset = (page - 1) * perPage;
-  const dataQuery = `
-    SELECT id, store_url, image_url, store_name, rating, sold_count, 
-           marketplace, created_at, updated_at
-    FROM umkm_stores
-    ${whereClause}
-    ${orderBy}
-    LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
-  `;
-  
-  const dataResult = await pool.query<UmkmStore>(dataQuery, [...values, perPage, offset]);
-
-  // Transform image_url to public URLs
-  const storesWithImages = dataResult.rows.map(store => ({
-    ...store,
-    image_url: getImageUrl(store.image_url),
+  const stores: UmkmStore[] = rawStores.map((s) => ({
+    id: s.id,
+    store_url: s.storeUrl,
+    image_url: getImageUrl(s.imageUrl),
+    store_name: s.storeName,
+    rating: s.rating ? Number(s.rating) : 0,
+    sold_count: Number(s.soldCount ?? 0),
+    marketplace: s.marketplace ?? 'Tokopedia',
+    created_at: s.createdAt,
+    updated_at: s.updatedAt,
   }));
 
   const totalPages = Math.ceil(total / perPage);
 
   return {
-    data: storesWithImages,
+    data: stores,
     meta: {
       total,
       page,
