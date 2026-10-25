@@ -22,11 +22,6 @@ const router = Router();
  *           type: integer
  *           default: 20
  *         description: Jumlah per halaman (max 100)
- *       - in: query
- *         name: search
- *         schema:
- *           type: string
- *         description: Pencarian berdasarkan nama file
  *     responses:
  *       200:
  *         description: Publikasi berhasil diambil

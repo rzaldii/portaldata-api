@@ -9,6 +9,4 @@ export interface Publication {
 export interface PublicationQuery {
   page?: string;
   perPage?: string;
-  search?: string;
-  sort?: string; // name_asc, name_desc, date_desc, date_asc
 }
