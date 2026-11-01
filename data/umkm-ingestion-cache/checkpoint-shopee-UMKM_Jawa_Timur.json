@@ -1,0 +1,28 @@
+{
+  "search_query": "UMKM Jawa Timur",
+  "last_page": 1,
+  "last_scraped_at": "2026-10-26T08:03:50.393Z",
+  "stores_processed": [
+    "shopee:157581935",
+    "shopee:327282260",
+    "shopee:519356075",
+    "shopee:1439308856",
+    "shopee:51656607",
+    "shopee:1548499398",
+    "shopee:1223896873",
+    "shopee:1512503143",
+    "shopee:26177891"
+  ],
+  "products_processed": [
+    "shopee:7951510629",
+    "shopee:4496674627",
+    "shopee:23618200805",
+    "shopee:47507809389",
+    "shopee:4325766907",
+    "shopee:22148212972",
+    "shopee:44312320947",
+    "shopee:27153868714",
+    "shopee:28383032513",
+    "shopee:20455844347"
+  ]
+}
