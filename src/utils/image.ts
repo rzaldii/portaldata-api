@@ -7,6 +7,8 @@ import path from 'path';
  */
 export function getImageUrl(filename?: string | null): string {
   const placeholder = 'image_placeholder.webp';
+  if (filename && /^https?:\/\//i.test(filename)) return filename;
+
   const targetFile = filename && filename.trim() !== '' ? filename : placeholder;
 
   const filePath = path.join(process.cwd(), 'static', 'images', targetFile);

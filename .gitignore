@@ -13,3 +13,8 @@ screenshot/
 .DS_Store
 
 coverage/
+
+# Shopee scraper session and cookies (contains auth tokens)
+data/shopee-session/
+data/shopee-cookies.json
+data/shopee-cache/

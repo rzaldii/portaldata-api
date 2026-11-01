@@ -14,11 +14,14 @@
     "db:seed-publications": "ts-node prisma/seed-publications.ts",
     "seed-cache": "ts-node src/scripts/seed-cache.ts",
     "test:search": "ts-node src/scripts/verify-search.ts",
+    "inject:shopee-cookies": "ts-node scripts/inject-shopee-cookies.ts",
     "start": "node dist/server.js",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {
     "@prisma/client": "^5.19.0",
+    "@types/multer": "^2.3.0",
     "@types/pg": "^8.23.1",
     "axios": "^1.7.2",
     "cors": "^2.8.5",
@@ -26,8 +29,10 @@
     "express": "^4.19.2",
     "helmet": "^7.1.0",
     "morgan": "^1.10.0",
+    "multer": "^2.5.0",
     "node-cache": "^5.1.2",
     "pg": "^8.23.1",
+    "playwright": "^1.64.1",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "zod": "^3.23.8"
