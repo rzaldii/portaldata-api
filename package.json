@@ -15,7 +15,8 @@
     "seed-cache": "ts-node src/scripts/seed-cache.ts",
     "test:search": "ts-node src/scripts/verify-search.ts",
     "start": "node dist/server.js",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {
     "@prisma/client": "^5.19.0",

@@ -13,3 +13,8 @@ screenshot/
 .DS_Store
 
 coverage/
+data/shopee-cookies.json
+data/shopee-session/cookies.json
+.gitignore
+prisma/schema.prisma
+prisma.config.ts
