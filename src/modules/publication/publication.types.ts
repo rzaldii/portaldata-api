@@ -10,3 +10,4 @@ export interface PublicationQuery {
   page?: string;
   perPage?: string;
 }
+  

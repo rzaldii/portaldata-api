@@ -23,17 +23,6 @@ model UmkmStore {
   @@map("umkm_stores")
 }
 
-model Publication {
-  id        Int      @id @default(autoincrement())
-  fileName  String   @map("file_name") @db.VarChar(500)
-  fileUrl   String   @unique @map("file_url") @db.VarChar(1000)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
-
-  @@index([fileName], map: "idx_publications_name")
-  @@map("publications")
-}
-
 model UmkmProduct {
   id          Int      @id @default(autoincrement())
   productUrl  String   @unique @map("product_url") @db.VarChar(500)
@@ -53,4 +42,15 @@ model UmkmProduct {
   @@index([price], map: "idx_umkm_products_price")
   @@index([rating], map: "idx_umkm_products_rating")
   @@map("umkm_products")
+}
+
+model Publication {
+  id        Int      @id @default(autoincrement())
+  fileName  String   @map("file_name") @db.VarChar(500)
+  fileUrl   String   @unique @map("file_url") @db.VarChar(1000)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@index([fileName], map: "idx_publications_name")
+  @@map("publications")
 }

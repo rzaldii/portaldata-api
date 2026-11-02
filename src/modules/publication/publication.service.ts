@@ -35,3 +35,4 @@ export async function getPublications(query: PublicationQuery): Promise<Paginate
   const totalPages = Math.ceil(total / perPage);
   return { data: publications, meta: { total, page, perPage, totalPages } };
 }
+  

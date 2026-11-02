@@ -3,7 +3,7 @@ import { getPublications } from './publication.service';
 import type { PublicationQuery } from './publication.types';
 
 export async function getPublicationsHandler(req: Request, res: Response): Promise<void> {
-  try {
+  try { 
     const query: PublicationQuery = req.query as PublicationQuery;
     const result = await getPublications(query);
 
