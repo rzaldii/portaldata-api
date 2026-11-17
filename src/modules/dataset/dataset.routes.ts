@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { asyncHandler } from '../../middleware/asyncHandler';
-import { listDatasets, getDataset, getDatasetTableData } from './dataset.controller';
+import { listDatasets, getDataset, getDatasetTableData, listCategories } from './dataset.controller';
 import metadataRoutes from '../metadata/metadata.routes';
 import visualizationRoutes from '../visualization/visualization.routes';
 
@@ -66,6 +66,7 @@ const router = Router();
  *       502:
  *         description: Error saat mengambil data dari Kamasuta
  */
+router.get('/categories', asyncHandler(listCategories));
 router.get('/', asyncHandler(listDatasets));
 
 /**

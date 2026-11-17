@@ -1,7 +1,21 @@
 import { type Request, type Response } from 'express';
-import { getDatasetList, getDatasetBySlug, getDatasetTable } from './dataset.service';
+import {
+  getDatasetList,
+  getDatasetBySlug,
+  getDatasetTable,
+  getKategoriList,
+} from './dataset.service';
 import { sendSuccess } from '../../utils/response';
 import type { DatasetListQuery } from './dataset.types';
+
+/**
+ * GET /api/v1/datasets/categories
+ * Returns list of dataset categories (jenis-data).
+ */
+export async function listCategories(req: Request, res: Response): Promise<void> {
+  const categories = await getKategoriList();
+  sendSuccess(res, categories);
+}
 
 /**
  * GET /api/v1/datasets

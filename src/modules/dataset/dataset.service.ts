@@ -11,6 +11,8 @@ import type {
   KamasutaJudulDetail,
   KamasutaNilaiPerJudulResponse,
   KamasutaJudulItem,
+  KamasutaJenisDataResponse,
+  KamasutaJenisDataItem,
 } from '../kamasuta/kamasuta.types';
 import type {
   DatasetListItem,
@@ -20,7 +22,9 @@ import type {
 } from './dataset.types';
 
 const CACHE_KEY_ALL_DATASETS = 'dataset:all_datasets';
+const CACHE_KEY_KATEGORI = 'dataset:kategori';
 const SNAPSHOT_FILE_PATH = path.resolve(process.cwd(), 'data', 'datasets-cache.json');
+const KATEGORI_SNAPSHOT_PATH = path.resolve(process.cwd(), 'data', 'kategori-cache.json');
 const KAMASUTA_BATCH_SIZE = 5000;
 
 let syncPromise: Promise<DatasetListItem[]> | null = null;
@@ -59,6 +63,42 @@ function saveSnapshotToDisk(items: DatasetListItem[]): void {
   }
 }
 
+// ============================================================
+// Kategori Helpers
+// ============================================================
+
+export async function getKategoriList(): Promise<KamasutaJenisDataItem[]> {
+  const cached = cache.get<KamasutaJenisDataItem[]>(CACHE_KEY_KATEGORI);
+  if (cached) return cached;
+
+  if (fs.existsSync(KATEGORI_SNAPSHOT_PATH)) {
+    try {
+      const raw = fs.readFileSync(KATEGORI_SNAPSHOT_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      cache.set(CACHE_KEY_KATEGORI, parsed, CacheTTL.DATASET_ALL);
+      return parsed;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`[Dataset] Gagal baca snapshot kategori: ${msg}`);
+    }
+  }
+
+  return syncKategori();
+}
+
+export async function syncKategori(): Promise<KamasutaJenisDataItem[]> {
+  try {
+    const res = await kamasutaClient.get<KamasutaJenisDataResponse>('/jenis-data');
+    const items = res.data.data ?? [];
+    cache.set(CACHE_KEY_KATEGORI, items, CacheTTL.DATASET_ALL);
+    fs.writeFileSync(KATEGORI_SNAPSHOT_PATH, JSON.stringify(items), 'utf8');
+    return items;
+  } catch (err) {
+    console.error(`[Dataset] Gagal sinkronisasi kategori: ${err}`);
+    return [];
+  }
+}
+
 /**
  * Fetch all datasets from Kamasuta API in parallel batches.
  * Synchronizes with NodeCache and saves a snapshot file.
@@ -70,6 +110,10 @@ export async function syncDatasetsFromKamasuta(): Promise<DatasetListItem[]> {
 
   syncPromise = (async () => {
     try {
+      // Sync kategori dulu untuk mapping nama
+      const kategoriList = await syncKategori();
+      const kategoriMap = new Map(kategoriList.map((k) => [k.id, k.nama]));
+
       const firstRes = await kamasutaClient.get<KamasutaJudulListResponse>('/judul-list', {
         params: { page: 1, per_page: KAMASUTA_BATCH_SIZE },
       });
@@ -96,7 +140,7 @@ export async function syncDatasetsFromKamasuta(): Promise<DatasetListItem[]> {
         }
       }
 
-      const mapped = rawItems.map(mapJudulToListItem);
+      const mapped = rawItems.map((item) => mapJudulToListItem(item, undefined, [], kategoriMap));
       cache.set(CACHE_KEY_ALL_DATASETS, mapped, CacheTTL.DATASET_ALL);
       saveSnapshotToDisk(mapped);
       return mapped;
@@ -162,7 +206,7 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
   const page = Math.max(1, parseInt(query.page ?? '1', 10));
   const perPage = Math.min(100, Math.max(1, parseInt(query.perPage ?? '15', 10)));
   const sort = query.sort ?? 'latest';
-  const cacheKey = `dataset:list:${page}:${perPage}:${query.search ?? ''}:${query.opd ?? ''}:${query.tahun ?? ''}:${sort}`;
+  const cacheKey = `dataset:list:${page}:${perPage}:${query.search ?? ''}:${query.opd ?? ''}:${query.tahun ?? ''}:${query.kategoriId ?? ''}:${sort}`;
 
   const cached = cache.get<{
     data: DatasetListItem[];
@@ -208,6 +252,12 @@ export async function getDatasetList(query: DatasetListQuery): Promise<{
     if (query.tahun) {
       const tahun = String(query.tahun).trim();
       items = items.filter((item) => String(item.tahun) === tahun);
+    }
+
+    // FILTER KATEGORI
+    if (query.kategoriId) {
+      const kid = parseInt(query.kategoriId, 10);
+      items = items.filter((item) => item.kategoriId === kid);
     }
 
     // SORTING

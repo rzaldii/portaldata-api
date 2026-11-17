@@ -1,3 +1,14 @@
+// GET /api/jenis-data
+export interface KamasutaJenisDataItem {
+  id: number;
+  nama: string;
+}
+
+export interface KamasutaJenisDataResponse {
+  status: string;
+  data: KamasutaJenisDataItem[];
+}
+
 // ============================================================
 // Raw Kamasuta API Response Types
 // ============================================================
