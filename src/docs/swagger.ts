@@ -172,6 +172,49 @@ const options: swaggerJsdoc.Options = {
             message: { type: 'string', example: 'Dataset tidak ditemukan' },
           },
         },
+        // ── Infographic ───────────────────────────────────
+        Infographic: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer', example: 1 },
+            title: { type: 'string', example: 'Infografis Data Kesehatan Kabupaten Malang' },
+            description: { type: 'string', example: 'Visualisasi data kesehatan...' },
+            imageUrls: {
+              type: 'array',
+              items: { type: 'string', format: 'uri' },
+              example: ['https://example.com/img1.jpg', 'https://example.com/img2.jpg'],
+            },
+            category: { type: 'string', example: 'Kesehatan' },
+            tags: {
+              type: 'array',
+              items: { type: 'string' },
+              example: ['RSUD', 'Puskesmas', 'Tenaga Medis'],
+            },
+            viewCount: { type: 'integer', example: 1250 },
+            isPublished: { type: 'boolean', example: true },
+            createdAt: { type: 'string', format: 'date-time' },
+            updatedAt: { type: 'string', format: 'date-time' },
+          },
+        },
+        // ── Admin Auth ────────────────────────────────────
+        AdminUser: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer', example: 1 },
+            email: { type: 'string', format: 'email', example: 'admin@malangkab.go.id' },
+            name: { type: 'string', nullable: true, example: 'Admin User' },
+            role: { type: 'string', example: 'admin' },
+            createdAt: { type: 'string', format: 'date-time' },
+            updatedAt: { type: 'string', format: 'date-time' },
+          },
+        },
+        AdminAuthTokens: {
+          type: 'object',
+          properties: {
+            accessToken: { type: 'string', example: 'eyJhbGciOiJIUzI1NiIs...' },
+            refreshToken: { type: 'string', example: 'eyJhbGciOiJIUzI1NiIs...' },
+          },
+        },
       },
     },
   },

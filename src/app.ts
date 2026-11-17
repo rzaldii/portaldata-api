@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import path from 'path';
 // import swaggerUi from 'swagger-ui-express';
 
@@ -13,6 +14,8 @@ import { swaggerSpec } from './docs/swagger';
 import datasetRoutes from './modules/dataset/dataset.routes';
 import dashboardRoutes from './modules/dashboard/dashboard.routes';
 import publicationRoutes from './modules/publication/publication.routes';
+import infographicRoutes from './modules/infographic/infographic.routes';
+import adminAuthRoutes from './modules/admin-auth/admin-auth.routes';
 
 const app = express();
 
@@ -30,13 +33,15 @@ app.use(
       'http://localhost:4173',
       'https://portaldata-ex.vercel.app',
     ],
-    methods: ['GET', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
   })
 );
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 app.use(requestLogger);
 
 // Serve static images
@@ -121,6 +126,8 @@ app.get('/health', (_req, res) => {
 app.use('/api/v1/publications', publicationRoutes);
 app.use('/api/v1/datasets', datasetRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
+app.use('/api/v1/infographics', infographicRoutes);
+app.use('/api/v1/admin/auth', adminAuthRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
