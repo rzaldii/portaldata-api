@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL"")
+  url      = env("DATABASE_URL")
 }
 
 model UmkmStore {
@@ -53,4 +53,34 @@ model Publication {
 
   @@index([fileName], map: "idx_publications_name")
   @@map("publications")
+}
+
+model Infographic {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(255)
+  description String?  @db.Text
+  imageUrls   String[] @map("image_urls") @db.Text
+  category    String   @db.VarChar(100)
+  tags        String[] @db.Text
+  viewCount   Int      @default(0) @map("view_count")
+  isPublished Boolean  @default(false) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@index([title], map: "idx_infographics_title")
+  @@index([category], map: "idx_infographics_category")
+  @@index([isPublished], map: "idx_infographics_published")
+  @@map("infographics")
+}
+
+model AdminUser {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  name      String?  @db.VarChar(100)
+  role      String   @default("admin") @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@map("admin_users")
 }
