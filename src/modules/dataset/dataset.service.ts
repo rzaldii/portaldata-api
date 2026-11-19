@@ -377,7 +377,9 @@ export async function getDatasetBySlug(slug: string): Promise<DatasetDetailRespo
 
   if (!raw || !raw.data_id) throw createNotFoundError('Dataset');
 
-  const detail = mapJudulToDetail(raw);
+  const kategoriList = await getKategoriList();
+  const kategoriMap = new Map(kategoriList.map((k) => [k.id, k.nama]));
+  const detail = mapJudulToDetail(raw, kategoriMap);
   cache.set(cacheKey, detail, CacheTTL.DATASET_DETAIL);
   return detail;
 }

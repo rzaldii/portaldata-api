@@ -1,4 +1,4 @@
-import { getDatasetList } from '../modules/dataset/dataset.service';
+import { getDatasetList, getKategoriList } from '../modules/dataset/dataset.service';
 
 async function verify() {
   console.log('=== VERIFIKASI PENCARIAN DATASET ===\n');
@@ -86,6 +86,22 @@ async function verify() {
     }
   }
   console.log('-> Test 4 PASSED!\n');
+
+  // Test 5: Filter Kategori (kategoriId)
+  console.log('Test 5: Filter Kategori (kategoriId)');
+  const categories = await getKategoriList();
+  console.log(`- Total kategori tersedia: ${categories.length}`);
+  if (categories.length > 0) {
+    const firstKat = categories[0];
+    const resKat = await getDatasetList({ kategoriId: String(firstKat.id), page: '1', perPage: '10' });
+    console.log(`- Kategori tested: "${firstKat.nama}" (ID: ${firstKat.id}), Total dataset: ${resKat.meta.total}`);
+    for (const item of resKat.data) {
+      if (item.kategoriId !== firstKat.id) {
+        throw new Error(`Test 5 Gagal: Ada item dengan kategoriId bukan ${firstKat.id}: ${item.kategoriId}`);
+      }
+    }
+  }
+  console.log('-> Test 5 PASSED!\n');
 
   console.log('=== SEMUA PENGUJIAN BERHASIL 100% ===');
 }

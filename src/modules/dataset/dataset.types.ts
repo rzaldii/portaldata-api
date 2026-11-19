@@ -27,6 +27,8 @@ export interface DatasetDetailResponse {
   opd: string;
   sumberData: string;
   deskripsi: string;
+  kategoriId: number | null;
+  kategori: string;
   indikator: IndikatorItem[];
 }
 
