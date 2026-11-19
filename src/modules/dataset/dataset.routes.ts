@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { asyncHandler } from '../../middleware/asyncHandler';
-import { listDatasets, getDataset, getDatasetTableData } from './dataset.controller';
+import { listDatasets, getDataset, getDatasetTableData, listCategories } from './dataset.controller';
 import metadataRoutes from '../metadata/metadata.routes';
 import visualizationRoutes from '../visualization/visualization.routes';
 
@@ -47,6 +47,18 @@ const router = Router();
  *         schema:
  *           type: string
  *         description: Filter berdasarkan tahun
+ *       - in: query
+ *         name: kategoriId
+ *         schema:
+ *           type: integer
+ *         description: Filter berdasarkan ID kategori (jenis data)
+ *       - in: query
+ *         name: sort
+ *         schema:
+ *           type: string
+ *           enum: [latest, oldest, az, za]
+ *           default: latest
+ *         description: Pengurutan data
  *     responses:
  *       200:
  *         description: Daftar dataset berhasil diambil
@@ -66,6 +78,37 @@ const router = Router();
  *       502:
  *         description: Error saat mengambil data dari Kamasuta
  */
+/**
+ * @swagger
+ * /api/v1/datasets/categories:
+ *   get:
+ *     summary: Daftar kategori dataset
+ *     tags: [Dataset]
+ *     responses:
+ *       200:
+ *         description: Daftar kategori berhasil diambil
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                         example: 1
+ *                       nama:
+ *                         type: string
+ *                         example: Pemerintahan
+ *       502:
+ *         description: Error saat mengambil data kategori dari Kamasuta
+ */
+router.get('/categories', asyncHandler(listCategories));
 router.get('/', asyncHandler(listDatasets));
 
 /**

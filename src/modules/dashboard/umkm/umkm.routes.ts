@@ -5,10 +5,76 @@ import { listProducts, listStores } from './umkm.controller';
 const router = Router();
 
 // Swagger documentation removed for UMKM catalog endpoints (products & stores) – handled in Dashboard documentation
+/**
+ * @swagger
+ * /api/v1/dashboard/katalog-produk-umkm/products:
+ *   get:
+ *     summary: Daftar produk UMKM
+ *     tags: [Dashboard]
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *         description: Nomor halaman
+ *       - in: query
+ *         name: perPage
+ *         schema:
+ *           type: integer
+ *           default: 20
+ *         description: Jumlah data per halaman (max 100)
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         description: Pencarian berdasarkan nama produk
+ *       - in: query
+ *         name: marketplace
+ *         schema:
+ *           type: string
+ *           enum: [semua, tokopedia, shopee]
+ *         description: Filter berdasarkan marketplace
+ *       - in: query
+ *         name: minPrice
+ *         schema:
+ *           type: number
+ *         description: Harga minimum
+ *       - in: query
+ *         name: maxPrice
+ *         schema:
+ *           type: number
+ *         description: Harga maksimum
+ *       - in: query
+ *         name: sort
+ *         schema:
+ *           type: string
+ *           enum: [price_asc, price_desc, rating_desc, sold_desc, newest]
+ *           default: newest
+ *         description: Urutan data
+ *     responses:
+ *       200:
+ *         description: Daftar produk berhasil diambil
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 meta:
+ *                   $ref: '#/components/schemas/PaginationMeta'
+ *       500:
+ *         description: Error database
+ */
 router.get('/products', asyncHandler(listProducts));
 
-/*
- // @swagger disabled
+/**
+ * @swagger
  * /api/v1/dashboard/katalog-produk-umkm/stores:
  *   get:
  *     summary: Daftar toko UMKM

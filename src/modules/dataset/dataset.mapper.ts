@@ -17,19 +17,21 @@ import { slugify } from '../../utils/slugify';
 // LIST MAPPER
 // ============================================================
 
-export function mapJudulToListItem(raw: KamasutaJudulItem): DatasetListItem {
+export function mapJudulToListItem(
+  raw: KamasutaJudulItem,
+  _: number | undefined,
+  __: KamasutaJudulItem[],
+  kategoriMap: Map<number, string> = new Map()
+): DatasetListItem {
   return {
     id: raw.data_id,
-
     slug: slugify(`${raw.judul}-${raw.data_id}`),
-
     judul: raw.judul,
-
     tahun: raw.tahun,
-
     sumberData: raw.sumber_data ?? 'Tidak tersedia pada sumber data',
-
     opd: raw.opd_id ? `OPD ID ${raw.opd_id}` : 'Tidak tersedia pada sumber data',
+    kategoriId: raw.jenis_data_id,
+    kategori: raw.jenis_data_id ? kategoriMap.get(raw.jenis_data_id) ?? 'Lainnya' : 'Lainnya',
   };
 }
 
@@ -37,27 +39,23 @@ export function mapJudulToListItem(raw: KamasutaJudulItem): DatasetListItem {
 // DETAIL MAPPER
 // ============================================================
 
-export function mapJudulToDetail(raw: KamasutaJudulDetail): DatasetDetailResponse {
+export function mapJudulToDetail(
+  raw: KamasutaJudulDetail,
+  kategoriMap: Map<number, string> = new Map()
+): DatasetDetailResponse {
   return {
     id: raw.data_id,
-
     slug: slugify(`${raw.judul}-${raw.data_id}`),
-
     judul: raw.judul,
-
     tahun: raw.tahun,
-
     opd: raw.opd_id ? `OPD ID ${raw.opd_id}` : 'Tidak tersedia pada sumber data',
-
     sumberData: raw.sumber_data ?? 'Tidak tersedia pada sumber data',
-
     deskripsi: 'Tidak tersedia pada sumber data',
-
+    kategoriId: raw.jenis_data_id,
+    kategori: raw.jenis_data_id ? kategoriMap.get(raw.jenis_data_id) ?? 'Lainnya' : 'Lainnya',
     indikator: raw.kolom.map((item) => ({
       id: item.id,
-
       nama: item.nama,
-
       satuan: item.tipe,
     })),
   };

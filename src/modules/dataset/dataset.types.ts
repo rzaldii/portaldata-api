@@ -5,6 +5,8 @@ export interface DatasetListItem {
   tahun: number | string;
   sumberData: string;
   opd: string;
+  kategoriId: number | null;
+  kategori: string;
 }
 
 export interface DatasetListResponse {
@@ -25,6 +27,8 @@ export interface DatasetDetailResponse {
   opd: string;
   sumberData: string;
   deskripsi: string;
+  kategoriId: number | null;
+  kategori: string;
   indikator: IndikatorItem[];
 }
 
@@ -54,4 +58,5 @@ export interface DatasetListQuery {
   opd?: string;
   tahun?: string;
   sort?: string;
+  kategoriId?: string;
 }
