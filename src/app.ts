@@ -12,6 +12,7 @@ import { errorHandler } from './middleware/errorHandler';
 import { swaggerSpec } from './docs/swagger';
 
 import datasetRoutes from './modules/dataset/dataset.routes';
+import chartRoutes from './modules/chart/chart.routes';
 import dashboardRoutes from './modules/dashboard/dashboard.routes';
 import publicationRoutes from './modules/publication/publication.routes';
 import infographicRoutes from './modules/infographic/infographic.routes';
@@ -125,6 +126,7 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/v1/publications', publicationRoutes);
 app.use('/api/v1/datasets', datasetRoutes);
+app.use('/api/v1/charts', chartRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/infographics', infographicRoutes);
 app.use('/api/v1/admin/auth', adminAuthRoutes);

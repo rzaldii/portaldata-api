@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { asyncHandler } from '../../middleware/asyncHandler';
 import { listDatasets, getDataset, getDatasetTableData, listCategories } from './dataset.controller';
-import metadataRoutes from '../metadata/metadata.routes';
-import visualizationRoutes from '../visualization/visualization.routes';
+// import metadataRoutes from '../metadata/metadata.routes';
+// import visualizationRoutes from '../visualization/visualization.routes';
 
 const router = Router();
 
@@ -62,22 +62,9 @@ const router = Router();
  *     responses:
  *       200:
  *         description: Daftar dataset berhasil diambil
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                 data:
- *                   type: array
- *                   items:
- *                     $ref: '#/components/schemas/DatasetListItem'
- *                 meta:
- *                   $ref: '#/components/schemas/PaginationMeta'
- *       502:
- *         description: Error saat mengambil data dari Kamasuta
  */
+router.get('/', asyncHandler(listDatasets));
+
 /**
  * @swagger
  * /api/v1/datasets/categories:
@@ -87,29 +74,8 @@ const router = Router();
  *     responses:
  *       200:
  *         description: Daftar kategori berhasil diambil
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                 data:
- *                   type: array
- *                   items:
- *                     type: object
- *                     properties:
- *                       id:
- *                         type: integer
- *                         example: 1
- *                       nama:
- *                         type: string
- *                         example: Pemerintahan
- *       502:
- *         description: Error saat mengambil data kategori dari Kamasuta
  */
 router.get('/categories', asyncHandler(listCategories));
-router.get('/', asyncHandler(listDatasets));
 
 /**
  * @swagger
@@ -127,19 +93,8 @@ router.get('/', asyncHandler(listDatasets));
  *     responses:
  *       200:
  *         description: Detail dataset berhasil diambil
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                 data:
- *                   $ref: '#/components/schemas/DatasetDetail'
  *       404:
  *         description: Dataset tidak ditemukan
- *       502:
- *         description: Error saat mengambil data dari Kamasuta
  */
 router.get('/:slug', asyncHandler(getDataset));
 
@@ -159,24 +114,12 @@ router.get('/:slug', asyncHandler(getDataset));
  *     responses:
  *       200:
  *         description: Data tabel berhasil diambil
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                 data:
- *                   $ref: '#/components/schemas/TableResponse'
  *       404:
  *         description: Dataset tidak ditemukan
- *       502:
- *         description: Error saat mengambil data dari Kamasuta
  */
 router.get('/:slug/table', asyncHandler(getDatasetTableData));
 
-// Sub-routes — inherit :slug param via mergeParams
-router.use('/:slug/metadata', metadataRoutes);
-router.use('/:slug/chart', visualizationRoutes);
+// router.use('/:slug/metadata', metadataRoutes);
+// router.use('/:slug/chart', visualizationRoutes);
 
 export default router;

@@ -1,7 +1,7 @@
 node_modules/
 dist/
 screenshot/
-.kilo/
+.kilo
 
 .env
 .env.*
