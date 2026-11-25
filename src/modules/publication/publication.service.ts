@@ -17,7 +17,30 @@ export async function getPublications(query: PublicationQuery): Promise<Paginate
   const perPage = Math.min(100, Math.max(1, parseInt(query.perPage ?? '20', 10)));
 
   const where: Prisma.PublicationWhereInput = {};
-  const orderBy: Prisma.PublicationOrderByWithRelationInput[] = [{ fileName: 'asc' }];
+
+  // Search by fileName
+  if (query.search) {
+    where.fileName = { contains: query.search, mode: 'insensitive' };
+  }
+
+  // Sort options
+  let orderBy: Prisma.PublicationOrderByWithRelationInput[] = [{ fileName: 'asc' }];
+  switch (query.sort) {
+    case 'latest':
+      orderBy = [{ createdAt: 'desc' }];
+      break;
+    case 'oldest':
+      orderBy = [{ createdAt: 'asc' }];
+      break;
+    case 'az':
+      orderBy = [{ fileName: 'asc' }];
+      break;
+    case 'za':
+      orderBy = [{ fileName: 'desc' }];
+      break;
+    default:
+      orderBy = [{ createdAt: 'desc' }];
+  }
 
   const [total, raw] = await Promise.all([
     prisma.publication.count({ where }),

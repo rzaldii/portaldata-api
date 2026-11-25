@@ -9,5 +9,7 @@ export interface Publication {
 export interface PublicationQuery {
   page?: string;
   perPage?: string;
+  search?: string;
+  sort?: string;
 }
   
