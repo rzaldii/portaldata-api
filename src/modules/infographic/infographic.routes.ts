@@ -1,14 +1,87 @@
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
+import multer from 'multer';
 import { asyncHandler } from '../../middleware/asyncHandler';
 import {
+  uploadInfographicImageHandler,
+  getInfographicImageHandler,
+  deleteInfographicImagesHandler,
   getInfographicsHandler,
   getInfographicByIdHandler,
   createInfographicHandler,
   updateInfographicHandler,
   deleteInfographicHandler,
 } from './infographic.controller';
+import { requireAdminAuth } from '../admin-auth/admin-auth.controller';
 
 const router = Router();
+const parseImageUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 4 * 1024 * 1024, files: 1 },
+}).single('image');
+
+const handleImageUpload: RequestHandler = (req, res, next) => {
+  parseImageUpload(req, res, (error) => {
+    if (!error) {
+      next();
+      return;
+    }
+
+    const tooLarge = error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE';
+    res.status(tooLarge ? 413 : 400).json({
+      success: false,
+      message: tooLarge ? 'Ukuran gambar maksimal 4 MB.' : 'Upload gambar tidak valid.',
+    });
+  });
+};
+
+/**
+ * @swagger
+ * /api/v1/infographics/images:
+ *   post:
+ *     summary: Unggah gambar infografis
+ *     tags: [Infographics]
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required: [image]
+ *             properties:
+ *               image:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       201:
+ *         description: Gambar tersimpan di database dan URL publik dikembalikan
+ *       413:
+ *         description: Ukuran file melebihi 4 MB
+ */
+router.post('/images', requireAdminAuth, handleImageUpload, asyncHandler(uploadInfographicImageHandler));
+
+/**
+ * @swagger
+ * /api/v1/infographics/images/{id}:
+ *   get:
+ *     summary: Ambil gambar infografis tersimpan
+ *     tags: [Infographics]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       200:
+ *         description: Konten gambar
+ *       404:
+ *         description: Gambar tidak ditemukan
+ */
+router.get('/images/:id', asyncHandler(getInfographicImageHandler));
+router.delete('/images', requireAdminAuth, asyncHandler(deleteInfographicImagesHandler));
 
 /**
  * @swagger
@@ -51,7 +124,7 @@ const router = Router();
  *         schema:
  *           type: string
  *           enum: ['true', 'false']
- *         description: Filter berdasarkan status publikasi (default true untuk public API)
+ *         description: Filter berdasarkan status publikasi. Nilai false hanya dapat diakses admin terautentikasi; tanpa filter hanya infografis publik yang dikembalikan.
  *     responses:
  *       200:
  *         description: Daftar infografis berhasil diambil
@@ -69,7 +142,12 @@ const router = Router();
  *                 meta:
  *                   $ref: '#/components/schemas/PaginationMeta'
  */
-router.get('/', asyncHandler(getInfographicsHandler));
+router.get('/', (req, res, next) => {
+  if (req.query.isPublished === 'false') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+}, asyncHandler(getInfographicsHandler));
 
 /**
  * @swagger
@@ -145,7 +223,7 @@ router.get('/:id', asyncHandler(getInfographicByIdHandler));
  *       401:
  *         description: Unauthorized
  */
-router.post('/', asyncHandler(createInfographicHandler));
+router.post('/', requireAdminAuth, asyncHandler(createInfographicHandler));
 
 /**
  * @swagger
@@ -193,7 +271,7 @@ router.post('/', asyncHandler(createInfographicHandler));
  *       401:
  *         description: Unauthorized
  */
-router.put('/:id', asyncHandler(updateInfographicHandler));
+router.put('/:id', requireAdminAuth, asyncHandler(updateInfographicHandler));
 
 /**
  * @swagger
@@ -218,6 +296,6 @@ router.put('/:id', asyncHandler(updateInfographicHandler));
  *       401:
  *         description: Unauthorized
  */
-router.delete('/:id', asyncHandler(deleteInfographicHandler));
+router.delete('/:id', requireAdminAuth, asyncHandler(deleteInfographicHandler));
 
 export default router;

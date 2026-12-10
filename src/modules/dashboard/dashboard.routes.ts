@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 import umkmRoutes from './umkm/umkm.routes';
+import { getSummaryHandler, getLatestDatasetsHandler } from './summary.controller';
 
 const router = Router();
 
@@ -70,5 +71,9 @@ router.get('/', (_req: Request, res: Response) => {
 
 // Sub-route: Katalog Produk UMKM
 router.use('/katalog-produk-umkm', umkmRoutes);
+
+// Summary endpoints for HomeView
+router.get('/summary', getSummaryHandler);
+router.get('/latest-datasets', getLatestDatasetsHandler);
 
 export default router;

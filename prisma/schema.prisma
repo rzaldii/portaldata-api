@@ -73,6 +73,16 @@ model Infographic {
   @@map("infographics")
 }
 
+model InfographicImage {
+  id        String   @id @db.Uuid
+  fileName  String   @map("file_name") @db.VarChar(255)
+  mimeType  String   @map("mime_type") @db.VarChar(100)
+  data      Bytes    @db.ByteA
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  @@map("infographic_images")
+}
+
 model AdminUser {
   id        Int      @id @default(autoincrement())
   email     String   @unique @db.VarChar(255)
@@ -83,4 +93,19 @@ model AdminUser {
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
 
   @@map("admin_users")
+}
+
+model PageView {
+  id        Int      @id @default(autoincrement())
+  path      String   @db.VarChar(500)
+  referrer  String?  @db.Text
+  userAgent String?  @db.Text
+  ipHash    String   @db.VarChar(64)
+  sessionId String   @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  @@index([path], map: "idx_pageviews_path")
+  @@index([createdAt], map: "idx_pageviews_created_at")
+  @@index([sessionId], map: "idx_pageviews_session")
+  @@map("page_views")
 }

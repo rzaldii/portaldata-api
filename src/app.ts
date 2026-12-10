@@ -17,6 +17,7 @@ import dashboardRoutes from './modules/dashboard/dashboard.routes';
 import publicationRoutes from './modules/publication/publication.routes';
 import infographicRoutes from './modules/infographic/infographic.routes';
 import adminAuthRoutes from './modules/admin-auth/admin-auth.routes';
+import analyticsRoutes from './modules/analytics/analytics.routes';
 
 const app = express();
 
@@ -130,6 +131,7 @@ app.use('/api/v1/charts', chartRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/infographics', infographicRoutes);
 app.use('/api/v1/admin/auth', adminAuthRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
