@@ -7,6 +7,8 @@ export interface DatasetListItem {
   opd: string;
   kategoriId: number | null;
   kategori: string;
+  createdAt: string | null;
+  updatedAt: string | null;
 }
 
 export interface DatasetListResponse {
@@ -30,6 +32,8 @@ export interface DatasetDetailResponse {
   kategoriId: number | null;
   kategori: string;
   indikator: IndikatorItem[];
+  createdAt: string | null;
+  updatedAt: string | null;
 }
 
 export interface IndikatorItem {
