@@ -108,7 +108,7 @@ model Dashboard {
   @@index([status], map: "idx_dashboard_status")
   @@map("dashboards")
 }
-=======
+
 model PageView {
   id        Int      @id @default(autoincrement())
   path      String   @db.VarChar(500)
