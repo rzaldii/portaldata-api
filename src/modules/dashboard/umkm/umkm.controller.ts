@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
-import { getUmkmProducts, getUmkmStores } from './umkm.service';
+import { getUmkmProducts, getUmkmProductInsights, getUmkmStores } from './umkm.service';
 import { sendSuccess } from '../../../utils/response';
-import type { UmkmProductQuery, UmkmStoreQuery } from './umkm.types';
+import type { UmkmProductInsightsQuery, UmkmProductQuery, UmkmStoreQuery } from './umkm.types';
 
 /**
  * GET /api/v1/dashboard/katalog-produk-umkm/products
@@ -11,6 +11,13 @@ export async function listProducts(req: Request, res: Response): Promise<void> {
   const query: UmkmProductQuery = req.query as UmkmProductQuery;
   const result = await getUmkmProducts(query);
   sendSuccess(res, result.data, result.meta);
+}
+
+/** GET /api/v1/dashboard/katalog-produk-umkm/insights */
+export async function productInsights(req: Request, res: Response): Promise<void> {
+  const query: UmkmProductInsightsQuery = req.query as UmkmProductInsightsQuery;
+  const result = await getUmkmProductInsights(query);
+  sendSuccess(res, result);
 }
 
 /**

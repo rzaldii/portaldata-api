@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { asyncHandler } from '../../../middleware/asyncHandler';
-import { listProducts, listStores } from './umkm.controller';
+import { listProducts, productInsights, listStores } from './umkm.controller';
 
 const router = Router();
+
+router.get('/insights', asyncHandler(productInsights));
 
 // Swagger documentation removed for UMKM catalog endpoints (products & stores) – handled in Dashboard documentation
 /**

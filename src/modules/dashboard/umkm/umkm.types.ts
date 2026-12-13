@@ -40,3 +40,32 @@ export interface UmkmStoreQuery {
   marketplace?: string;
   sort?: string; // rating_desc, rating_asc, sold_desc, sold_asc
 }
+
+export interface UmkmProductInsightsQuery {
+  search?: string;
+  marketplace?: string;
+}
+
+export interface UmkmProductInsights {
+  totals: {
+    products: number;
+    stores: number;
+    soldCount: number;
+    averageRating: number;
+    averagePrice: number;
+  };
+  marketplaces: Array<{
+    name: string;
+    productCount: number;
+    soldCount: number;
+    averageRating: number;
+  }>;
+  priceRanges: Array<{ label: string; count: number }>;
+  ratingRanges: Array<{ label: string; count: number }>;
+  topProducts: Array<{
+    id: number;
+    name: string;
+    soldCount: number;
+    marketplace: string;
+  }>;
+}
