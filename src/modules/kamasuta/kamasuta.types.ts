@@ -25,6 +25,8 @@ export interface KamasutaJudulItem {
   judul: string;
   parameter_data?: string[];
   kolom_total_nilai?: Record<string, string>;
+  created_at?: string | null;
+  updated_at?: string | null;
 }
 
 export interface KamasutaJudulListResponse {
@@ -54,6 +56,8 @@ export interface KamasutaJudulDetail {
   jenis_data_id: number | null;
   kolom: KamasutaKolom[];
   parameter_data: string[];
+  created_at?: string | null;
+  updated_at?: string | null;
 }
 
 // GET /api/nilai-per-judul/{id}

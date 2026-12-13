@@ -32,6 +32,8 @@ export function mapJudulToListItem(
     opd: raw.opd_id ? `OPD ID ${raw.opd_id}` : 'Tidak tersedia pada sumber data',
     kategoriId: raw.jenis_data_id,
     kategori: raw.jenis_data_id ? kategoriMap.get(raw.jenis_data_id) ?? 'Lainnya' : 'Lainnya',
+    createdAt: raw.created_at ?? null,
+    updatedAt: raw.updated_at ?? null,
   };
 }
 
@@ -58,6 +60,8 @@ export function mapJudulToDetail(
       nama: item.nama,
       satuan: item.tipe,
     })),
+    createdAt: raw.created_at ?? null,
+    updatedAt: raw.updated_at ?? null,
   };
 }
 
