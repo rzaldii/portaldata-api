@@ -11,7 +11,7 @@
     "build": "tsc",
     "vercel-build": "prisma generate && npm run build",
     "db:seed": "ts-node prisma/seed.ts",
-    "db:seed-publications": "ts-node prisma/seed-publications.ts",
+    "db:seed-publications": "ts-node -e \"const {PrismaClient}=require('@prisma/client');const {seedPublications}=require(process.cwd()+'/prisma/seeds/publication.seed');(async()=>{const prisma=new PrismaClient();try{await seedPublications(prisma);console.log('Publications seeding finished.')}catch(e){console.error(e);process.exit(1)}finally{await prisma.$disconnect()}})()\"",
     "seed-cache": "ts-node src/scripts/seed-cache.ts",
     "test:search": "ts-node src/scripts/verify-search.ts",
     "start": "node dist/server.js",
