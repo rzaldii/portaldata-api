@@ -7,6 +7,7 @@ import {
   deleteInfographicImagesHandler,
   getInfographicsHandler,
   getInfographicByIdHandler,
+  incrementInfographicViewHandler,
   createInfographicHandler,
   updateInfographicHandler,
   deleteInfographicHandler,
@@ -178,6 +179,26 @@ router.get('/', (req, res, next) => {
  *         description: Infografis tidak ditemukan
  */
 router.get('/:id', asyncHandler(getInfographicByIdHandler));
+
+/**
+ * @swagger
+ * /api/v1/infographics/{id}/view:
+ *   post:
+ *     summary: Catat satu kali kunjungan detail infografis
+ *     tags: [Infographics]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Jumlah view terbaru
+ *       404:
+ *         description: Infografis tidak ditemukan atau tidak dipublikasikan
+ */
+router.post('/:id/view', asyncHandler(incrementInfographicViewHandler));
 
 /**
  * @swagger

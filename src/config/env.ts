@@ -19,6 +19,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1, {
     message: 'DATABASE_URL is required',
   }),
+  ANALYTICS_IP_HASH_SECRET: z.string().optional(),
   JWT_ACCESS_SECRET: z.string().optional(),
   JWT_REFRESH_SECRET: z.string().optional(),
 });

@@ -22,6 +22,9 @@ import analyticsRoutes from './modules/analytics/analytics.routes';
 
 const app = express();
 
+// Vercel forwards the original client IP through one trusted proxy hop in production.
+app.set('trust proxy', config.NODE_ENV === 'production' ? 1 : false);
+
 app.use(
   helmet({
     contentSecurityPolicy: false,

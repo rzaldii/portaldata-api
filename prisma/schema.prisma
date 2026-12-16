@@ -8,15 +8,15 @@ datasource db {
 }
 
 model UmkmStore {
-  id         Int      @id @default(autoincrement())
-  storeUrl   String   @unique @map("store_url") @db.VarChar(500)
-  imageUrl   String?  @map("image_url") @db.Text
-  storeName  String   @map("store_name") @db.VarChar(255)
-  rating     Decimal? @default(0.0) @db.Decimal(4, 2)
-  soldCount  BigInt?  @default(0) @map("sold_count")
+  id          Int      @id @default(autoincrement())
+  storeUrl    String   @unique @map("store_url") @db.VarChar(500)
+  imageUrl    String?  @map("image_url") @db.Text
+  storeName   String   @map("store_name") @db.VarChar(255)
+  rating      Decimal? @default(0.0) @db.Decimal(4, 2)
+  soldCount   BigInt?  @default(0) @map("sold_count")
   marketplace String?  @default("Tokopedia") @db.VarChar(50)
-  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(6)
-  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
 
   @@index([storeName], map: "idx_umkm_stores_name")
   @@index([rating], map: "idx_umkm_stores_rating")
@@ -56,21 +56,34 @@ model Publication {
 }
 
 model Infographic {
-  id          Int      @id @default(autoincrement())
-  title       String   @db.VarChar(255)
-  description String?  @db.Text
-  imageUrls   String[] @map("image_urls") @db.Text
-  category    String   @db.VarChar(100)
-  tags        String[] @db.Text
-  viewCount   Int      @default(0) @map("view_count")
-  isPublished Boolean  @default(false) @map("is_published")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
-  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  id          Int               @id @default(autoincrement())
+  title       String            @db.VarChar(255)
+  description String?           @db.Text
+  imageUrls   String[]          @map("image_urls") @db.Text
+  category    String            @db.VarChar(100)
+  tags        String[]          @db.Text
+  viewCount   Int               @default(0) @map("view_count")
+  isPublished Boolean           @default(false) @map("is_published")
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  views       InfographicView[]
 
   @@index([title], map: "idx_infographics_title")
   @@index([category], map: "idx_infographics_category")
   @@index([isPublished], map: "idx_infographics_published")
   @@map("infographics")
+}
+
+model InfographicView {
+  id            Int         @id @default(autoincrement())
+  infographicId Int         @map("infographic_id")
+  ipHash        String      @map("ip_hash") @db.VarChar(64)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamp(6)
+  infographic   Infographic @relation(fields: [infographicId], references: [id], onDelete: Cascade)
+
+  @@unique([infographicId, ipHash], map: "uq_infographic_views_infographic_ip")
+  @@index([ipHash], map: "idx_infographic_views_ip_hash")
+  @@map("infographic_views")
 }
 
 model InfographicImage {
@@ -113,11 +126,12 @@ model PageView {
   id        Int      @id @default(autoincrement())
   path      String   @db.VarChar(500)
   referrer  String?  @db.Text
-  userAgent String?  @db.Text
-  ipHash    String   @db.VarChar(64)
-  sessionId String   @db.VarChar(64)
+  userAgent String?  @map("user_agent") @db.Text
+  ipHash    String   @map("ip_hash") @db.VarChar(64)
+  sessionId String   @map("session_id") @db.VarChar(64)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
 
+  @@unique([ipHash, path], map: "uq_page_views_ip_hash_path")
   @@index([path], map: "idx_pageviews_path")
   @@index([createdAt], map: "idx_pageviews_created_at")
   @@index([sessionId], map: "idx_pageviews_session")

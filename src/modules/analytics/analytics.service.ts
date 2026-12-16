@@ -1,8 +1,8 @@
 import { prisma } from '../../lib/prisma';
 import type { PageView, PageViewCreateInput, PageViewStats } from './analytics.types';
 
-export async function createPageView(input: PageViewCreateInput): Promise<PageView> {
-  const pageView = await prisma.pageView.create({
+export async function createPageView(input: PageViewCreateInput): Promise<{ pageView: PageView; created: boolean }> {
+  const created = await prisma.pageView.createMany({
     data: {
       path: input.path,
       referrer: input.referrer ?? null,
@@ -10,16 +10,24 @@ export async function createPageView(input: PageViewCreateInput): Promise<PageVi
       ipHash: input.ipHash,
       sessionId: input.sessionId,
     },
+    skipDuplicates: true,
   });
+  const pageView = await prisma.pageView.findUnique({
+    where: { ipHash_path: { ipHash: input.ipHash, path: input.path } },
+  });
+  if (!pageView) throw new Error('Gagal menyimpan kunjungan halaman.');
 
   return {
-    id: pageView.id,
-    path: pageView.path,
-    referrer: pageView.referrer,
-    user_agent: pageView.userAgent,
-    ip_hash: pageView.ipHash,
-    session_id: pageView.sessionId,
-    created_at: pageView.createdAt,
+    created: created.count === 1,
+    pageView: {
+      id: pageView.id,
+      path: pageView.path,
+      referrer: pageView.referrer,
+      user_agent: pageView.userAgent,
+      ip_hash: pageView.ipHash,
+      session_id: pageView.sessionId,
+      created_at: pageView.createdAt,
+    },
   };
 }
 
@@ -27,8 +35,8 @@ export async function getPageViewStats(): Promise<PageViewStats> {
   const [totalViews, uniqueVisitors, viewsByPath, viewsByDate] = await Promise.all([
     prisma.pageView.count(),
     prisma.pageView.groupBy({
-      by: ['sessionId'],
-      _count: { sessionId: true },
+      by: ['ipHash'],
+      _count: { ipHash: true },
     }),
     prisma.pageView.groupBy({
       by: ['path'],

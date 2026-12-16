@@ -5,17 +5,19 @@
   "engines": {
     "node": "24.x"
   },
-  "main": "dist/server.js",
+  "main": "dist/src/server.js",
   "scripts": {
     "dev": "nodemon",
     "build": "tsc",
     "vercel-build": "prisma generate && npm run build",
     "db:seed": "ts-node prisma/seed.ts",
     "db:seed-admin": "ts-node prisma/seed-admin.ts",
+    "db:seed-showcase-infographics": "ts-node prisma/seed-showcase-infographics.ts",
+    "db:seed-kamasuta-infographics": "node --use-system-ca -r ts-node/register prisma/seed-kamasuta-infographics.ts",
     "db:seed-publications": "ts-node prisma/seed-publications.ts",
     "seed-cache": "ts-node src/scripts/seed-cache.ts",
     "test:search": "ts-node src/scripts/verify-search.ts",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "lint": "eslint src",
     "postinstall": "prisma skills sync || exit 0"
   },

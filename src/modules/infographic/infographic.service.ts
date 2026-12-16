@@ -144,9 +144,32 @@ export async function deleteInfographic(id: number): Promise<boolean> {
   }
 }
 
-export async function incrementViewCount(id: number): Promise<void> {
-  await prisma.infographic.update({
-    where: { id },
-    data: { viewCount: { increment: 1 } },
+export async function incrementViewCount(id: number, ipHash: string): Promise<number | null> {
+  return prisma.$transaction(async (transaction) => {
+    const published = await transaction.infographic.findFirst({
+      where: { id, isPublished: true },
+      select: { id: true },
+    });
+    if (!published) return null;
+
+    const inserted = await transaction.infographicView.createMany({
+      data: { infographicId: id, ipHash },
+      skipDuplicates: true,
+    });
+
+    if (inserted.count === 1) {
+      const updated = await transaction.infographic.update({
+        where: { id },
+        data: { viewCount: { increment: 1 } },
+        select: { viewCount: true },
+      });
+      return updated.viewCount;
+    }
+
+    const current = await transaction.infographic.findUnique({
+      where: { id },
+      select: { viewCount: true },
+    });
+    return current?.viewCount ?? null;
   });
 }

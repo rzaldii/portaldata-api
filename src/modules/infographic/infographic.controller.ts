@@ -12,6 +12,7 @@ import {
   deleteInfographicImagesByUrls,
 } from './infographic.service';
 import type { InfographicQuery } from './infographic.types';
+import { getClientIp, hashClientIp } from '../../utils/clientIp';
 
 function detectImageMimeType(buffer: Buffer): string | null {
   if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'image/jpeg';
@@ -121,9 +122,6 @@ export async function getInfographicByIdHandler(req: Request, res: Response): Pr
       return;
     }
 
-    // Increment view count for public access
-    await incrementViewCount(id);
-
     res.status(200).json({
       success: true,
       data: infographic,
@@ -134,6 +132,27 @@ export async function getInfographicByIdHandler(req: Request, res: Response): Pr
       success: false,
       message: errMessage,
     });
+  }
+}
+
+export async function incrementInfographicViewHandler(req: Request, res: Response): Promise<void> {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    res.status(400).json({ success: false, message: 'ID infografis tidak valid.' });
+    return;
+  }
+
+  try {
+    const viewCount = await incrementViewCount(id, hashClientIp(getClientIp(req)));
+    if (viewCount === null) {
+      res.status(404).json({ success: false, message: 'Infografis tidak ditemukan.' });
+      return;
+    }
+
+    res.status(200).json({ success: true, data: { viewCount } });
+  } catch (error: unknown) {
+    const errMessage = error instanceof Error ? error.message : 'Internal Server Error';
+    res.status(500).json({ success: false, message: errMessage });
   }
 }
 
