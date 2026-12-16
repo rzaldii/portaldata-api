@@ -349,7 +349,7 @@ Hentikan proses `npm start` uji ini dengan `Ctrl+C` sebelum lanjut ke PM2 (langk
 
 ```bash
 npm run build
-pm2 start dist/server.js --name portaldata-api
+pm2 start dist/src/server.js --name portaldata-api
 pm2 status
 pm2 logs portaldata-api
 ```
@@ -378,7 +378,7 @@ pm2 save
 pm2 save
 ```
 
-Kenapa PM2 penting di sini: proses `dist/server.js` memuat snapshot dataset ke memori saat startup dan menyinkronkan ulang dari Kamasuta setiap 60 menit (`src/server.ts`). Proses yang mati/di-restart manual terus-menerus akan kehilangan perilaku berkala tersebut — PM2 menjaga proses tetap hidup.
+Kenapa PM2 penting di sini: proses `dist/src/server.js` memuat snapshot dataset ke memori saat startup dan menyinkronkan ulang dari Kamasuta setiap 60 menit (`src/server.ts`). Proses yang mati/di-restart manual terus-menerus akan kehilangan perilaku berkala tersebut — PM2 menjaga proses tetap hidup.
 
 Perintah operasional harian:
 
@@ -711,7 +711,7 @@ Sumber kebenaran: `package.json`.
 | :--- | :--- |
 | `npm run dev` | Mode development dengan hot-reload (`nodemon` + `ts-node` menjalankan `src/server.ts`) |
 | `npm run build` | Kompilasi TypeScript ke `dist/` |
-| `npm start` | Menjalankan hasil build (`node dist/server.js`) — untuk uji sesaat; production memakai PM2 (A11) |
+| `npm start` | Menjalankan hasil build (`node dist/src/server.js`) — untuk uji sesaat; production memakai PM2 (A11) |
 | `npm run lint` | ESLint atas `src/` |
 | `npx prisma generate` | Generate Prisma Client (prasyarat menjalankan aplikasi & seed) |
 | `npx prisma migrate deploy` | Jalankan semua migrasi ke database (jalur production) |

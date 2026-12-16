@@ -1,13 +1,16 @@
 import { Request, Response } from 'express';
 import { createPageView, getPageViewStats, getPageViewCount } from './analytics.service';
+import { getClientIp, hashClientIp } from '../../utils/clientIp';
 
 export async function trackPageView(req: Request, res: Response): Promise<void> {
   try {
     const { path, referrer, userAgent } = req.body;
-
-    // Get IP hash (simple hash for privacy)
-    const ip = req.ip || req.socket.remoteAddress || 'unknown';
-    const ipHash = hashString(ip);
+    if (typeof path !== 'string' || !path.trim()) {
+      res.status(400).json({ success: false, message: 'Path halaman wajib diisi.' });
+      return;
+    }
+    const normalizedPath = path.trim().split(/[?#]/, 1)[0] || '/';
+    const ipHash = hashClientIp(getClientIp(req));
 
     // Get or create session ID from cookie
     let sessionId = req.cookies?.analytics_session;
@@ -21,15 +24,15 @@ export async function trackPageView(req: Request, res: Response): Promise<void> 
       });
     }
 
-    const pageView = await createPageView({
-      path,
+    const result = await createPageView({
+      path: normalizedPath,
       referrer,
       userAgent,
       ipHash,
       sessionId,
     });
 
-    res.status(201).json({ success: true, data: pageView });
+    res.status(result.created ? 201 : 200).json({ success: true, data: result.pageView, created: result.created });
   } catch (error: unknown) {
     const errMessage = error instanceof Error ? error.message : 'Internal Server Error';
     res.status(500).json({ success: false, message: errMessage });
@@ -55,16 +58,6 @@ export async function getPathCountHandler(req: Request, res: Response): Promise<
     const errMessage = error instanceof Error ? error.message : 'Internal Server Error';
     res.status(500).json({ success: false, message: errMessage });
   }
-}
-
-function hashString(str: string): string {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    const char = str.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash;
-  }
-  return Math.abs(hash).toString(16).padStart(16, '0');
 }
 
 function generateSessionId(): string {
