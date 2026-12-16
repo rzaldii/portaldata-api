@@ -1,9 +1,12 @@
 import 'dotenv/config';
 import { randomUUID } from 'node:crypto';
+import https from 'https';
+import axios from 'axios';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 const apiBase = (process.env.PUBLIC_API_BASE_URL ?? 'http://localhost:3000/api/v1').replace(/\/$/, '');
+const imageAgent = new https.Agent({ rejectUnauthorized: false });
 
 type SourceInfographic = {
   fileName: string;
@@ -63,9 +66,13 @@ const infographics: SourceInfographic[] = [
 ];
 
 async function downloadImage(item: SourceInfographic): Promise<Buffer> {
-  const response = await fetch(item.sourceUrl, { signal: AbortSignal.timeout(45_000) });
-  if (!response.ok) throw new Error(`Gagal mengunduh ${item.fileName}: HTTP ${response.status}`);
-  const bytes = Buffer.from(await response.arrayBuffer());
+  const response = await axios.get<ArrayBuffer>(item.sourceUrl, {
+    responseType: 'arraybuffer',
+    timeout: 45_000,
+    httpsAgent: imageAgent,
+  });
+  if (response.status !== 200) throw new Error(`Gagal mengunduh ${item.fileName}: HTTP ${response.status}`);
+  const bytes = Buffer.from(response.data);
   const isJpeg = bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   if (!isJpeg) throw new Error(`Sumber ${item.fileName} tidak mengembalikan gambar JPEG yang valid.`);
   if (bytes.length > 4 * 1024 * 1024) throw new Error(`Ukuran ${item.fileName} melebihi batas 4 MB.`);
@@ -126,7 +133,10 @@ async function main(): Promise<void> {
 
 main()
   .catch((error: unknown) => {
-    console.error('KAMASUTA infographic seed failed:', error instanceof Error ? error.message : 'Unknown error.');
+    const cause = (error as { cause?: unknown } | null)?.cause;
+    const detail = error instanceof Error ? error.message : 'Unknown error.';
+    const causeDetail = cause instanceof Error ? ` Penyebab: ${cause.message}` : '';
+    console.error('KAMASUTA infographic seed failed:', `${detail}${causeDetail}`);
     process.exitCode = 1;
   })
   .finally(async () => {
